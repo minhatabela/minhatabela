@@ -18,13 +18,21 @@ const user = useSupabaseUser()
             label="beta"
           />
         </h1>
-        <LoginButton v-if="!user" />
-        <div
-          v-else
-          class="flex items-center gap-2"
-        >
-          <SyncBadge />
-          <UserDisplay />
+        <div class="flex items-center gap-2">
+          <UButton
+            to="/temporada"
+            icon="i-lucide-trophy"
+            variant="ghost"
+            color="neutral"
+            class="rounded-full"
+            aria-label="Resumo 2026"
+            ><span class="hidden sm:inline">Resumo 2026</span></UButton
+          >
+          <LoginButton v-if="!user" />
+          <template v-else>
+            <SyncBadge />
+            <UserDisplay />
+          </template>
         </div>
       </div>
     </div>

@@ -1,9 +1,8 @@
 import { usePredictionsStore } from '~~/layers/predictions/application/stores/Predictions.store'
 
-const toast = useToast()
-
 export const useAuth = () => {
   const supabase = useSupabaseClient()
+  const toast = useToast()
   async function login() {
     const { error } = await supabase.auth.signInWithOAuth({ provider: 'google' })
     if (error) {

@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { PositionColorFactory } from '../../domain/factories/PositionColor.factory'
 import type { Position } from '../../domain/values/Position'
+import type { QualificationRules } from '../../domain/values/QualificationRules'
 
-const { position } = defineProps<{
+const { position, rules, totalTeams } = defineProps<{
   position: Position
+  rules: QualificationRules | null
+  totalTeams: number
 }>()
 
 const standingsPositionColor = computed(() => {
-  return PositionColorFactory.make(position)
+  return PositionColorFactory.make(position, rules, totalTeams)
 })
 </script>
 <template>

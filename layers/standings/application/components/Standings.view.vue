@@ -4,6 +4,7 @@ import { TableViewEnum } from '../../domain/enums/TableView.enum'
 import { StandignsHeaderFactory } from '../../domain/factories/StandingsHeader.factory'
 import { StandingsMatchesFactory } from '../../domain/factories/StandingsMatches.factory'
 import { TeamSchema } from '../../../shared/schemas/Team.schema'
+import { QualificationRulesSchema } from '../../domain/schemas/QualificationRules.schema'
 import { usePredictionsStore } from '~~/layers/predictions/application/stores/Predictions.store'
 import { useMatchesStore } from '../stores/Matches.store'
 import type { Match } from '~~/layers/shared/entities/Match'
@@ -35,6 +36,22 @@ const [sensitive, toggle] = useToggle()
 const { data: teams } = useAsyncData('standings/teams', () => $fetch('/api/clubes'), {
   transform: response => TeamSchema.array().parse(response)
 })
+
+const { data: qualificationRules } = useAsyncData(
+  'standings/qualification-rules',
+  () => $fetch('/api/qualificationRules', { query: { season: 2026 } }),
+  {
+    transform: response => {
+      try {
+        return response ? QualificationRulesSchema.parse(response) : null
+      } catch (error) {
+        console.error('Regras de classificação inválidas', error)
+        return null
+      }
+    },
+    default: () => null
+  }
+)
 
 const predictions = computed(() => usePredictionsStore().getPredictions())
 
@@ -83,6 +100,7 @@ const { width } = useWindowSize()
       v-if="standings.length"
       :columns="columns"
       :standings="standings"
+      :qualification-rules="qualificationRules"
       :sensitive="sensitive"
     />
     <USkeleton

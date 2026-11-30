@@ -25,8 +25,13 @@ const table = (...overrides: [number, string][]) => {
   return ids
 }
 
+const asTeams = (ids: string[]) => ids.map(id => ({ teamId: id, team: id.toUpperCase() }))
+
+const details = (ids: string[], qualifiers: Qualifier[]) =>
+  QualificationZonesService.compute(asTeams(ids), rules2026, qualifiers)
+
 const zones = (ids: string[], qualifiers: Qualifier[]) =>
-  QualificationZonesService.compute(ids, rules2026, qualifiers)
+  details(ids, qualifiers).map(zone => zone.color)
 
 describe('QualificationZonesService', () => {
   it('applies the base rule when cup finalists are mid-table and eligible', () => {
@@ -99,6 +104,61 @@ describe('QualificationZonesService', () => {
   })
 
   it('returns neutral for every position when no rules are configured', () => {
-    expect(QualificationZonesService.compute(table(), null, [])).toEqual(Array(20).fill(NEUTRAL))
+    const result = QualificationZonesService.compute(asTeams(table()), null, [])
+    expect(result.map(zone => zone.color)).toEqual(Array(20).fill(NEUTRAL))
+    expect(result.every(zone => zone.title === null && !zone.details.length)).toBe(true)
+  })
+
+  describe('details', () => {
+    const qualifiers2026 = [
+      { teamId: 'pal', kind: QualifierKindEnum.LIBERTADORES_CHAMPION },
+      { teamId: 'pal', kind: QualifierKindEnum.CUP_FINALIST },
+      { teamId: 'gre', kind: QualifierKindEnum.CUP_FINALIST }
+    ]
+
+    it('explains a regular table spot', () => {
+      const result = details(table(), [])
+      expect(result[0]!.title).toBe('Libertadores · fase de grupos')
+      expect(result[0]!.details).toEqual(['Classificado pela posição na tabela.'])
+      expect(result[4]!.title).toBe('Libertadores · fase preliminar')
+    })
+
+    it('explains the extra spots opened by a relegated finalist and a continental champion', () => {
+      const result = details(table([2, 'pal'], [18, 'gre']), qualifiers2026)
+
+      expect(result[1]!.details[0]).toContain('Campeão da Libertadores')
+      expect(result[1]!.details[1]).toContain('a vaga da Copa desce para a tabela')
+
+      const extra = result[7]!.details[0]!
+      expect(result[7]!.title).toBe('Libertadores · fase preliminar')
+      expect(extra).toContain('Vaga extra aberta na tabela')
+      expect(extra).toContain('PAL é campeão da Libertadores')
+      expect(extra).toContain('GRE (finalista da Copa do Brasil) está na zona de rebaixamento')
+
+      expect(result[17]!.title).toBe('Rebaixamento para a Série B')
+      expect(result[17]!.details[0]).toContain('perde a vaga na Libertadores')
+    })
+
+    it('explains a cup finalist spot outside the table zone', () => {
+      const result = details(table([2, 'pal'], [15, 'gre']), qualifiers2026)
+      expect(result[14]!.details).toEqual([
+        'Finalista da Copa do Brasil: fase de grupos se for campeão, fase preliminar se for vice.'
+      ])
+    })
+
+    it('does not show details for neutral positions', () => {
+      const result = details(table(), [])
+      expect(result[14]).toEqual({ color: NEUTRAL, title: null, details: [], highlighted: false })
+    })
+
+    it('highlights only positions not explained by the table position', () => {
+      const result = details(table([2, 'pal'], [18, 'gre']), qualifiers2026)
+      expect(result[0]!.highlighted).toBe(false)
+      expect(result[1]!.highlighted).toBe(true)
+      expect(result[7]!.highlighted).toBe(true)
+      expect(result[10]!.highlighted).toBe(false)
+      expect(result[17]!.highlighted).toBe(true)
+      expect(result[18]!.highlighted).toBe(false)
+    })
   })
 })

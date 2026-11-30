@@ -5,10 +5,15 @@ const MAX_TEAMS = 20
 
 export class QualificationRulesValidator implements IValidator<QualificationRulesProps> {
   isValid(value: QualificationRulesProps): boolean {
-    const slots = Object.values(value)
-    const allValid = slots.every(slot => Number.isInteger(slot) && slot >= 0)
-    const total = slots.reduce((sum, slot) => sum + slot, 0)
+    const allValid = Object.values(value).every(slot => Number.isInteger(slot) && slot >= 0)
+    const tableSlots =
+      value.libertadoresGroupSlots +
+      value.libertadoresPreliminarySlots +
+      value.cupGroupSlots +
+      value.cupPreliminarySlots +
+      value.sudamericanaSlots +
+      value.relegationSlots
 
-    return allValid && total <= MAX_TEAMS
+    return allValid && tableSlots <= MAX_TEAMS
   }
 }

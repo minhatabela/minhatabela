@@ -113,6 +113,7 @@ export class TeamStats implements ITeamStats {
       losses: this.losses,
       points: this.points,
       diffGoals: this.diffGoals,
+      teamId: this.teamId,
       team: this.team.name,
       matches: this.matchesCount,
       emblem: this.team.emblem,

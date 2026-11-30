@@ -4,6 +4,8 @@ import { TableViewEnum } from '../../domain/enums/TableView.enum'
 import { StandignsHeaderFactory } from '../../domain/factories/StandingsHeader.factory'
 import { StandingsMatchesFactory } from '../../domain/factories/StandingsMatches.factory'
 import { TeamSchema } from '../../../shared/schemas/Team.schema'
+import { SeasonQualificationSchema } from '../../domain/schemas/QualificationRules.schema'
+import { QualificationZonesService } from '../../domain/services/QualificationZones.service'
 import { usePredictionsStore } from '~~/layers/predictions/application/stores/Predictions.store'
 import { useMatchesStore } from '../stores/Matches.store'
 import type { Match } from '~~/layers/shared/entities/Match'
@@ -36,6 +38,22 @@ const { data: teams } = useAsyncData('standings/teams', () => $fetch('/api/clube
   transform: response => TeamSchema.array().parse(response)
 })
 
+const { data: seasonQualification } = useAsyncData(
+  'standings/qualification-rules',
+  () => $fetch('/api/qualificationRules', { query: { season: 2026 } }),
+  {
+    transform: response => {
+      try {
+        return SeasonQualificationSchema.parse(response)
+      } catch (error) {
+        console.error('Regras de classificação inválidas', error)
+        return null
+      }
+    },
+    default: () => null
+  }
+)
+
 const predictions = computed(() => usePredictionsStore().getPredictions())
 
 const matches = computed(() => useMatchesStore().matches)
@@ -52,6 +70,16 @@ const standings = computed(() =>
         useMatchesStore().standingsFilter
       ).getStandings()
     : []
+)
+
+// Zonas recalculadas sobre a classificação exibida (oficial ou simulada),
+// então repasses como o de finalista rebaixado acompanham a simulação
+const zones = computed(() =>
+  QualificationZonesService.compute(
+    standings.value.map(position => position.teamId),
+    seasonQualification.value?.rules ?? null,
+    seasonQualification.value?.qualifiers ?? []
+  )
 )
 
 const columns = StandignsHeaderFactory.make()
@@ -83,6 +111,7 @@ const { width } = useWindowSize()
       v-if="standings.length"
       :columns="columns"
       :standings="standings"
+      :zones="zones"
       :sensitive="sensitive"
     />
     <USkeleton

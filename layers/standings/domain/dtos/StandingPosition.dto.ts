@@ -6,6 +6,7 @@ export type StandingPositon = {
   losses: number
   points: number
   diffGoals: number
+  teamId: string
   team: string
   matches: number
   emblem: string

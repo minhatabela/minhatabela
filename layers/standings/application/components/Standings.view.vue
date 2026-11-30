@@ -76,7 +76,7 @@ const standings = computed(() =>
 // então repasses como o de finalista rebaixado acompanham a simulação
 const zones = computed(() =>
   QualificationZonesService.compute(
-    standings.value.map(position => position.teamId),
+    standings.value,
     seasonQualification.value?.rules ?? null,
     seasonQualification.value?.qualifiers ?? []
   )

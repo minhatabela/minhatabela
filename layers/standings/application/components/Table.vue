@@ -2,13 +2,13 @@
 import type { TableColumn } from '#ui/types'
 import type { StandingPositon } from '../../domain/dtos/StandingPosition.dto'
 import { Position } from '../../domain/values/Position'
-import type { StandingPositionColorEnum } from '../../domain/enums/StandingsPositionColor.enum'
+import type { QualificationZone } from '../../domain/dtos/QualificationZone.dto'
 import PositionBadge from './PositionBadge.vue'
 
 interface Props {
   columns: TableColumn<any>[]
   standings: StandingPositon[]
-  zones: StandingPositionColorEnum[]
+  zones: QualificationZone[]
   sensitive?: boolean
 }
 
@@ -27,7 +27,7 @@ const { sensitive = false } = defineProps<Props>()
       <template #position-cell="{ row }">
         <PositionBadge
           :position="new Position(row.index + 1)"
-          :color="zones[row.index]!"
+          :zone="zones[row.index]!"
         />
       </template>
       <template #team-cell="{ row }">

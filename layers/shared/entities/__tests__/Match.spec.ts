@@ -1,27 +1,53 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Match } from '../Match'
-import { MatchNumber } from '../../values/MatchNumber'
-import { MatchDate } from '../../values/MatchDate'
-import { MatchTime } from '../../values/MatchTime'
 import { Team } from '../Team'
-import { Round } from '../../values/Round'
 
-describe('Unit tests for Match class', () => {
-  const match = new Match(
-    'oi',
-    new Round(13),
-    new MatchNumber(125),
-    new MatchDate('2025-07-12'),
-    new MatchTime('16:00:00'),
-    new Team('', '', ''),
-    new Team('', '', '')
+const home = new Team('home', 'Home', '')
+const away = new Team('away', 'Away', '')
+
+const makeMatch = (overrides: { date?: Date; homeGoals?: number; awayGoals?: number } = {}) =>
+  new Match(
+    'match',
+    2026,
+    home,
+    away,
+    13,
+    overrides.date,
+    undefined,
+    overrides.homeGoals,
+    overrides.awayGoals
   )
 
-  it('should match be this week', () => {
-    const sevenDaysAhead = new Date(new Date().setDate(new Date().getDate() + 7))
+describe('Match', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(2026, 6, 15, 12))
+  })
 
-    expect(match.date.dateValue! > new Date()).toBeTruthy()
-    expect(match.date.dateValue! < sevenDaysAhead).toBeTruthy()
-    expect(match.isThisWeek).toBeTruthy()
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('is finished only when both scores are set', () => {
+    expect(makeMatch({ homeGoals: 2, awayGoals: 0 }).isFinished).toBe(true)
+    expect(makeMatch({ homeGoals: 0, awayGoals: 0 }).isFinished).toBe(true)
+    expect(makeMatch({ homeGoals: 1 }).isFinished).toBe(false)
+    expect(makeMatch().isFinished).toBe(false)
+  })
+
+  it('is postponed when it has no date', () => {
+    expect(makeMatch().isPostponed).toBe(true)
+    expect(makeMatch({ date: new Date(2026, 6, 16) }).isPostponed).toBe(false)
+  })
+
+  it('detects matches in the current week', () => {
+    expect(makeMatch({ date: new Date(2026, 6, 17, 16) }).isThisWeek).toBe(true)
+    expect(makeMatch({ date: new Date(2026, 6, 25, 16) }).isThisWeek).toBe(false)
+    expect(makeMatch().isThisWeek).toBe(false)
+  })
+
+  it('exposes a status matching the score state', () => {
+    expect(makeMatch({ homeGoals: 1, awayGoals: 1 }).status.label).toBe('Finalizada')
+    expect(makeMatch().status.label).toBe('Não iniciada')
   })
 })

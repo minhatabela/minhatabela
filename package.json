@@ -46,7 +46,7 @@
     "zod": "^4.2.1"
   },
   "devDependencies": {
-    "@commitlint/cli": "^19.8.1",
+    "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^19.8.1",
     "@iconify-json/lucide": "^1.2.56",
     "@iconify-json/material-symbols": "^1.2.21",

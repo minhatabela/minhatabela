@@ -58,7 +58,7 @@ const summary = computed(() => {
 
 const champion = summary.value?.champion
 if (import.meta.dev) {
-  defineOgImageComponent('MinhaTabela', {
+  defineOgImage('MinhaTabela', {
     eyebrow: `Brasileirão ${season}`,
     title: 'Resumo da temporada',
     subtitle: champion

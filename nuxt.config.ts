@@ -44,8 +44,16 @@ export default defineNuxtConfig({
     defaultLocale: 'pt-BR'
   },
   ogImage: {
-    fonts: ['Inter:400', 'Inter:700', 'Anton:400']
+    zeroRuntime: true
   },
+  fonts: {
+    families: [
+      { name: 'Inter', weights: [400, 700], global: true },
+      { name: 'Anton', weights: [400], global: true }
+    ]
+  },
+  aiReady: false,
+  skewProtection: false,
   schemaOrg: {
     identity: {
       type: 'Organization',

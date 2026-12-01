@@ -106,7 +106,7 @@ useSeoMeta({
 })
 
 if (import.meta.dev) {
-  defineOgImageComponent('MinhaTabela', {
+  defineOgImage('MinhaTabela', {
     eyebrow: 'Brasileirão 2026',
     title: 'Simule o Brasileirão',
     subtitle: 'Rodada a rodada, com a tabela atualizada na hora'

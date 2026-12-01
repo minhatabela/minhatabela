@@ -28,11 +28,31 @@ export default defineNuxtConfig({
     '@nuxthub/core',
     '@nuxt/icon',
     '@nuxtjs/seo',
-    'nuxt-og-image',
     '@nuxt/test-utils/module',
     '@nuxt/eslint',
     '@pinia/nuxt'
   ],
+  site: {
+    url: 'https://minhatabela.com',
+    name: 'minhatabela',
+    description:
+      'Simule o Brasileirão rodada a rodada, veja como fica a tabela de classificação e acompanhe o resumo da temporada.',
+    defaultLocale: 'pt-BR'
+  },
+  ogImage: {
+    fonts: ['Inter:400', 'Inter:700', 'Anton:400']
+  },
+  schemaOrg: {
+    identity: {
+      type: 'Organization',
+      name: 'minhatabela',
+      url: 'https://minhatabela.com',
+      logo: '/favicon.svg'
+    }
+  },
+  sitemap: {
+    exclude: ['/generate', '/Generate', '/matches', '/Matches']
+  },
   supabase: {
     redirect: false
   },
@@ -46,22 +66,24 @@ export default defineNuxtConfig({
   pages: true,
   ssr: true,
   routeRules: {
-    '/simular': { ssr: false },
     '/': { ssr: true },
-    '/admin/consistencia': { ssr: false },
-    '/admin/partidas': { ssr: false },
-    '/generate': { ssr: false },
-    '/matches': { ssr: false }
+    '/simular': {
+      ssr: false,
+      seoMeta: {
+        title: 'Simulador do Brasileirão 2026',
+        description:
+          'Preencha os placares do Brasileirão 2026 rodada a rodada e veja a tabela de classificação mudar na hora.'
+      }
+    },
+    '/generate': { ssr: false, robots: false },
+    '/Generate': { ssr: false, robots: false },
+    '/matches': { ssr: false, robots: false },
+    '/Matches': { ssr: false, robots: false },
+    '/api/**': { robots: false }
   },
   app: {
     head: {
-      link: [
-        {
-          rel: 'icon',
-          type: 'image/svg+xml',
-          href: 'https://atsavbpgqgsvxwlzvrwy.supabase.co/storage/v1/object/public/seo//logo.svg'
-        }
-      ]
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]
     }
   }
 })

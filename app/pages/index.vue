@@ -92,24 +92,26 @@ const consent = useCookie<boolean>('consent')
 definePageMeta({ layout: false })
 
 useSeoMeta({
-  title: 'Simule as rodadas e a tabela do Brasileirão Betano 2025 com o minhatabela',
-  description: 'Simule as rodadas e a tabela do Brasileirão Betano 2025 com o minhatabela',
+  title: 'Simulador do Brasileirão 2026',
+  description:
+    'Simule os jogos do Brasileirão 2026 rodada a rodada, veja a tabela de classificação mudar na hora e salve suas simulações.',
   colorScheme: 'dark light',
-  applicationName: 'minhatabela',
-  ogTitle: 'Simule o Brasileirão 2025 agora no minhatabela',
-  ogDescription: 'Simule as rodadas e a tabela do Brasileirão Betano 2025 com o minhatabela',
-  ogUrl: 'https://minhatabela.com',
-  ogImage: 'https://atsavbpgqgsvxwlzvrwy.supabase.co/storage/v1/object/public/seo//ogImage.png',
-  ogImageUrl: 'https://atsavbpgqgsvxwlzvrwy.supabase.co/storage/v1/object/public/seo//ogImage.png',
-  twitterCard: 'summary_large_image',
-  twitterTitle: 'Simule as rodadas e a tabela do Brasileirão Betano 2025 com o minhatabela',
-  twitterImage: 'https://atsavbpgqgsvxwlzvrwy.supabase.co/storage/v1/object/public/seo//ogImage.png'
+  ogImage: {
+    url: '/og/home.png',
+    width: 1200,
+    height: 600,
+    alt: 'minhatabela: simule o Brasileirão 2026'
+  },
+  twitterCard: 'summary_large_image'
 })
 
-useHead({
-  title: 'Simule as rodadas e a tabela do Brasileirão Betano 2025 com o minhatabela',
-  link: [{ rel: 'canonical', href: 'https://minhatabela.com' }]
-})
+if (import.meta.dev) {
+  defineOgImageComponent('MinhaTabela', {
+    eyebrow: 'Brasileirão 2026',
+    title: 'Simule o Brasileirão',
+    subtitle: 'Rodada a rodada, com a tabela atualizada na hora'
+  })
+}
 
 const user = useSupabaseUser()
 

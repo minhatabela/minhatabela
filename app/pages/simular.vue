@@ -5,8 +5,10 @@ import { useMatchesStore } from '~~/layers/standings/application/stores/Matches.
 import { MatchSchema } from '../../layers/shared/schemas/Match.schema'
 import { PredictionSchema } from '../../layers/shared/schemas/Prediction.schema'
 
-useHead({
-  title: 'Simulando'
+useSeoMeta({
+  title: 'Simulador do Brasileirão 2026',
+  description:
+    'Preencha os placares do Brasileirão 2026 rodada a rodada e veja a tabela de classificação mudar na hora.'
 })
 
 const {

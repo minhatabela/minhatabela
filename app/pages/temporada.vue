@@ -2,15 +2,15 @@
 const season = 2026
 
 useSeoMeta({
-  title: `Resumo do Brasileirão ${season}: campeão, Libertadores, Sul-Americana e rebaixados`,
-  description: `Campeão, classificados para a Libertadores e Sul-Americana, rebaixados e quem sobe da Série B no Brasileirão ${season}.`,
-  ogTitle: `Resumo do Brasileirão ${season} | minhatabela`,
-  ogDescription: `Campeão, vagas continentais, rebaixados e quem sobe da Série B no Brasileirão ${season}.`,
-  ogUrl: 'https://minhatabela.com/temporada'
-})
-
-useHead({
-  link: [{ rel: 'canonical', href: 'https://minhatabela.com/temporada' }]
+  title: `Resumo do Brasileirão ${season}: campeão, vagas e rebaixados`,
+  description: `Campeão, classificados para a Libertadores e a Sul-Americana, rebaixados e quem sobe da Série B no Brasileirão ${season}.`,
+  ogImage: {
+    url: '/og/temporada.png',
+    width: 1200,
+    height: 600,
+    alt: `Resumo do Brasileirão ${season} no minhatabela`
+  },
+  twitterCard: 'summary_large_image'
 })
 </script>
 

@@ -22,6 +22,10 @@ const { execute: createMatches, status } = useAsyncData(
   { immediate: false }
 )
 
+function saveCalendar() {
+  createMatches()
+}
+
 const selectedTeams = ref<string[]>([])
 
 const items = computed(() =>
@@ -49,8 +53,8 @@ function generateChampionshipCalendar(
   for (let i = 0; i < totalTeams; i++) {
     for (let j = i + 1; j < totalTeams; j++) {
       matches.push({
-        home: teams[i],
-        away: teams[j],
+        home: teams[i]!,
+        away: teams[j]!,
         round: i + j + 1
       })
     }
@@ -127,7 +131,7 @@ const payload = computed(() => {
       label="Salvar calendário"
       :disabled="calendar.length != 380"
       :loading="status === 'pending'"
-      @click="createMatches"
+      @click="saveCalendar"
     />
   </div>
   <div v-else>

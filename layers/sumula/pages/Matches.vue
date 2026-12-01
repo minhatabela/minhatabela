@@ -82,19 +82,19 @@ const filteredMatches = computed(() => {
         :data="filteredMatches"
         :columns="colunas"
       >
-        <template #homeTeam_name-cell="{ getValue, row }">
+        <template #homeTeam_name-cell="{ row }">
           <div class="flex justify-end">
             <TeamBadge
               reverse
-              :name="getValue()"
+              :name="row.original.homeTeam.name"
               :emblem="row.original.homeTeam.emblem"
             />
           </div>
         </template>
-        <template #awayTeam_name-cell="{ getValue, row }">
+        <template #awayTeam_name-cell="{ row }">
           <div class="flex justify-start">
             <TeamBadge
-              :name="getValue()"
+              :name="row.original.awayTeam.name"
               :emblem="row.original.awayTeam.emblem"
             />
           </div>

@@ -33,22 +33,18 @@ export class MatchesViewModel {
 
   homeGoals = computed({
     get() {
-      return isDefined(useMatchesManagementStore().selectedMatch?.homeGoals)
-        ? useMatchesManagementStore().selectedMatch?.homeGoals
-        : null
+      return useMatchesManagementStore().selectedMatch?.homeGoals
     },
-    set(goals: number) {
+    set(goals: number | undefined) {
       useMatchesManagementStore().selectedMatch!.homeGoals = goals
     }
   })
 
   awayGoals = computed({
     get() {
-      return isDefined(useMatchesManagementStore().selectedMatch?.awayGoals)
-        ? useMatchesManagementStore().selectedMatch?.awayGoals
-        : null
+      return useMatchesManagementStore().selectedMatch?.awayGoals
     },
-    set(goals: number) {
+    set(goals: number | undefined) {
       useMatchesManagementStore().selectedMatch!.awayGoals = goals
     }
   })

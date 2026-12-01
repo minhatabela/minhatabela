@@ -95,14 +95,23 @@ useSeoMeta({
   title: 'Simulador do Brasileirão 2026',
   description:
     'Simule os jogos do Brasileirão 2026 rodada a rodada, veja a tabela de classificação mudar na hora e salve suas simulações.',
-  colorScheme: 'dark light'
+  colorScheme: 'dark light',
+  ogImage: {
+    url: '/og/home.png',
+    width: 1200,
+    height: 600,
+    alt: 'minhatabela: simule o Brasileirão 2026'
+  },
+  twitterCard: 'summary_large_image'
 })
 
-defineOgImageComponent('MinhaTabela', {
-  eyebrow: 'Brasileirão 2026',
-  title: 'Simule o Brasileirão',
-  subtitle: 'Rodada a rodada, com a tabela atualizada na hora'
-})
+if (import.meta.dev) {
+  defineOgImageComponent('MinhaTabela', {
+    eyebrow: 'Brasileirão 2026',
+    title: 'Simule o Brasileirão',
+    subtitle: 'Rodada a rodada, com a tabela atualizada na hora'
+  })
+}
 
 const user = useSupabaseUser()
 

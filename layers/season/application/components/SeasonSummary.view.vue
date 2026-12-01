@@ -57,15 +57,17 @@ const summary = computed(() => {
 })
 
 const champion = summary.value?.champion
-defineOgImageComponent('MinhaTabela', {
-  eyebrow: `Brasileirão ${season}`,
-  title: 'Resumo da temporada',
-  subtitle: champion
-    ? `${champion.team}: ${champion.points} pontos, ${champion.wins}V ${champion.draws}E ${champion.losses}D`
-    : 'Campeão, vagas continentais, rebaixados e quem sobe',
-  emblem: champion?.emblem ?? '',
-  badge: champion ? (champion.clinched ? 'Campeão' : 'Líder') : ''
-})
+if (import.meta.dev) {
+  defineOgImageComponent('MinhaTabela', {
+    eyebrow: `Brasileirão ${season}`,
+    title: 'Resumo da temporada',
+    subtitle: champion
+      ? `${champion.team} ${champion.clinched ? 'é o campeão brasileiro' : 'lidera o campeonato'}`
+      : 'Campeão, vagas continentais, rebaixados e quem sobe',
+    emblem: champion?.emblem ?? '',
+    badge: champion ? (champion.clinched ? 'Campeão' : 'Líder') : ''
+  })
+}
 
 const cupFinalPending = computed(() =>
   (qualification.value?.qualifiers ?? []).some(q => q.kind === QualifierKindEnum.CUP_FINALIST)

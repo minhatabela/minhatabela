@@ -4,6 +4,11 @@ export default defineNuxtConfig({
     compatibilityVersion: 4
   },
   nitro: {
+    preset: 'cloudflare-pages',
+    cloudflare: {
+      nodeCompat: true,
+      deployConfig: false
+    },
     esbuild: {
       options: {
         target: 'esnext'
@@ -25,7 +30,6 @@ export default defineNuxtConfig({
     '@nuxt/fonts',
     'nuxt-gtag',
     '@nuxtjs/supabase',
-    '@nuxthub/core',
     '@nuxt/icon',
     '@nuxtjs/seo',
     '@nuxt/test-utils/module',

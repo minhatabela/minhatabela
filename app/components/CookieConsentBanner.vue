@@ -20,7 +20,7 @@
       <div class="flex w-full justify-end">
         <UButton
           color="neutral"
-          @click="consent = true"
+          @click="acceptConsent"
           >Saquei!</UButton
         >
       </div>
@@ -46,6 +46,10 @@ watch(consent, value => {
     })
   }
 })
+
+function acceptConsent() {
+  consent.value = true
+}
 </script>
 
 <style></style>

@@ -26,6 +26,14 @@ function findBadgeVarinat(round: number) {
 
   return 'outline'
 }
+
+function selectRound(round: number | undefined) {
+  selectedRound.value = round
+}
+
+function goToPage(value: number) {
+  page.value = value
+}
 </script>
 
 <template>
@@ -38,7 +46,7 @@ function findBadgeVarinat(round: number) {
       :variant="findBadgeVarinat(round)"
       :label="String(round)"
       :color="selectedRound === round ? 'primary' : 'neutral'"
-      @click="selectedRound = round"
+      @click="selectRound(round)"
     />
     <UButton
       variant="subtle"
@@ -46,7 +54,7 @@ function findBadgeVarinat(round: number) {
       style="height: 24px; width: 24px"
       class="p-0 font-bold justify-center mx-auto cursor-pointer"
       color="error"
-      @click="selectedRound = undefined"
+      @click="selectRound(undefined)"
     />
   </div>
   <div class="flex justify-between mt-2">
@@ -57,7 +65,7 @@ function findBadgeVarinat(round: number) {
       variant="ghost"
       color="neutral"
       :disabled="page === 1"
-      @click="page = 1"
+      @click="goToPage(1)"
     />
     <UButton
       trailing-icon="i-lucide-corner-down-left"
@@ -66,7 +74,7 @@ function findBadgeVarinat(round: number) {
       variant="ghost"
       size="xs"
       color="neutral"
-      @click="page = 2"
+      @click="goToPage(2)"
     />
   </div>
 </template>

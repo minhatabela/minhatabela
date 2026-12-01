@@ -86,7 +86,7 @@
 </template>
 
 <script lang="ts" setup>
-import * as pkg from '../package.json'
+import * as pkg from '~~/package.json'
 const consent = useCookie<boolean>('consent')
 
 definePageMeta({ layout: false })

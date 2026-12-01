@@ -12,6 +12,7 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "test": "vitest",
+    "test:run": "vitest run",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "prettify": "npx prettier . --write",
@@ -42,8 +43,8 @@
     "pinia-plugin-persistedstate": "^4.3.0",
     "posthog-js": "^1.246.0",
     "v-calendar": "^3.1.2",
-    "vue": "latest",
-    "vue-router": "latest",
+    "vue": "^3.5.26",
+    "vue-router": "^4.6.4",
     "zod": "^4.2.1"
   },
   "devDependencies": {

@@ -66,6 +66,10 @@ const sedesDrodpwn = computed(() => {
 
 const emit = defineEmits(['refresh'])
 
+function close() {
+  opened.value = false
+}
+
 watch(statusChanges, value => {
   if (value === 'success') {
     toast.add({ description: 'Sucesso ao atualizar partida', color: 'success' })
@@ -220,7 +224,7 @@ onUnmounted(() => (vm.selectedMatch.value = undefined))
             class="justify-center w-1/2"
             color="neutral"
             variant="outline"
-            @click="opened = false"
+            @click="close"
             >Fechar</UButton
           >
           <UButton

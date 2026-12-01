@@ -34,6 +34,10 @@ const tableViewOptions = computed(() =>
 
 const [sensitive, toggle] = useToggle()
 
+function toggleSensitive() {
+  toggle()
+}
+
 const { data: teams } = useAsyncData('standings/teams', () => $fetch('/api/clubes'), {
   transform: response => TeamSchema.array().parse(response)
 })
@@ -101,7 +105,7 @@ const { width } = useWindowSize()
           variant="ghost"
           color="primary"
           :icon="sensitive ? 'i-lucide-eye' : 'i-lucide-eye-off'"
-          @click="toggle()"
+          @click="toggleSensitive"
         />
       </div>
 

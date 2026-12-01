@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import * as pkg from '../package.json'
+import * as pkg from '~~/package.json'
 
 const user = useSupabaseUser()
 </script>

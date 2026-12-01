@@ -23,7 +23,7 @@
           variant="link"
           color="neutral"
           icon="i-ic-outline-admin-panel-settings"
-          @click="navigateTo('/admin/consistencia')"
+          to="/admin/consistencia"
           >administrar
         </UButton>
         <USeparator />

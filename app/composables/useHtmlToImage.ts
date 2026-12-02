@@ -19,7 +19,7 @@ export const useHtmlToImage = () => {
     })
       .then(function (dataUrl) {
         download(dataUrl, `minhatabela rodada ${rodada}`)
-        if ($posthog) $posthog().capture('baixar-arte-rodada', { rodada })
+        $posthog()?.capture('baixar-arte-rodada', { rodada })
       })
       .catch(function (error) {
         console.error(error)

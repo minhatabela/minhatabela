@@ -9,10 +9,8 @@ export const PromotedTeamSchema = z
     route: z.enum(PromotionRouteEnum),
     team: TeamSchema
   })
-  .transform(
-    (data): PromotedTeam => ({
-      team: data.team,
-      divisionPosition: data.division_position,
-      route: data.route
-    })
-  )
+  .transform((data): PromotedTeam => ({
+    team: data.team,
+    divisionPosition: data.division_position,
+    route: data.route
+  }))

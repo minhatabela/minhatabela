@@ -6,7 +6,7 @@ export default defineNitroPlugin(nitroApp => {
     const rules = getRouteRules(event)
     if (rules.ssr !== false) return
 
-    const site = useSiteConfig(event)
+    const site = getSiteConfig(event)
     if (!html.htmlAttrs.some(attr => attr.includes('lang='))) {
       html.htmlAttrs.push(`lang="${escapeHtml(site.defaultLocale ?? 'pt-BR')}"`)
     }

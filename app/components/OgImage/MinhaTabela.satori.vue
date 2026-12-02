@@ -31,9 +31,11 @@ const {
     <div
       style="
         display: flex;
+        box-sizing: border-box;
         width: 1200px;
         height: 120px;
         justify-content: space-between;
+        align-items: flex-start;
         padding-top: 48px;
         padding-left: 72px;
         padding-right: 72px;
@@ -59,7 +61,9 @@ const {
 
     <div
       style="
+        position: relative;
         display: flex;
+        box-sizing: border-box;
         width: 1200px;
         height: 420px;
         padding-top: 90px;
@@ -87,7 +91,7 @@ const {
         style="
           position: absolute;
           top: 130px;
-          right: 80px;
+          right: 110px;
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -124,6 +128,7 @@ const {
     <div
       style="
         display: flex;
+        box-sizing: border-box;
         width: 1200px;
         height: 60px;
         justify-content: space-between;

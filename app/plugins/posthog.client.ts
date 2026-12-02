@@ -1,36 +1,39 @@
 import { defineNuxtPlugin } from '#app'
-import posthog from 'posthog-js'
+import posthog, { type PostHog } from 'posthog-js'
 
 export default defineNuxtPlugin(() => {
-  const user = useSupabaseUser()
   const runtimeConfig = useRuntimeConfig()
-  const posthogClient = posthog.init(runtimeConfig.public.posthogPublicKey, {
-    api_host: runtimeConfig.public.posthogHost,
-    person_profiles: 'always', // or 'always' to create profiles for anonymous users as well
-    capture_pageview: false // we add manual pageview capturing below
-  })
+  const apiKey = runtimeConfig.public.posthogPublicKey
 
-  //identify the user
-  if (user.value) {
-    posthogClient.identify(user.value.id, {
-      email: user.value.email,
-      name: user.value.user_metadata.full_name
-    })
+  if (import.meta.dev || !apiKey) {
+    return { provide: { posthog: (): PostHog | undefined => undefined } }
   }
 
-  // Make sure that pageviews are captured with each route change
-  const router = useRouter()
-  router.afterEach(to => {
-    nextTick(() => {
-      posthog.capture('$pageview', {
-        current_url: to.fullPath
-      })
-    })
+  const posthogClient = posthog.init(apiKey, {
+    api_host: runtimeConfig.public.posthogHost,
+    defaults: '2026-08-30',
+    person_profiles: 'always'
   })
+
+  const user = useSupabaseUser()
+  watch(
+    () => user.value?.id,
+    (userId, previousUserId) => {
+      if (userId && user.value) {
+        posthogClient.identify(userId, {
+          email: user.value.email,
+          name: user.value.user_metadata.full_name
+        })
+      } else if (previousUserId) {
+        posthogClient.reset()
+      }
+    },
+    { immediate: true }
+  )
 
   return {
     provide: {
-      posthog: () => posthogClient
+      posthog: (): PostHog | undefined => posthogClient
     }
   }
 })

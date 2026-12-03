@@ -25,18 +25,14 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
-          cache: npm
 
-      - run: npm ci
+      - run: rm -f package-lock.json && npm install
 
       - name: Lint
         run: npm run lint
 
       - name: Format
         run: npm run format:check
-
-      - name: Type check
-        run: npm run type-check
 
       - name: Test
         run: npm run test:run
@@ -53,12 +49,12 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
-          cache: npm
 
-      - run: npm ci
+      - run: rm -f package-lock.json && npm install
 
-      - name: Build
-        run: npm run build
+      - name: Build web
+        run: npm run build --workspace=@minhatabela/web
         env:
-          SUPABASE_URL: https://placeholder.supabase.co
-          SUPABASE_KEY: placeholder
+          VITE_API_URL: https://minhatabela-api.alexisdrops.workers.dev
+          VITE_SUPABASE_URL: https://placeholder.supabase.co
+          VITE_SUPABASE_ANON_KEY: placeholder

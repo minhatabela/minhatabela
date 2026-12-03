@@ -3,6 +3,51 @@ import type { Database } from '../db/client'
 import { partida, clube } from '../db/schema'
 import { fetchResultsForDateRange, type ScrapedResult } from './espn-client'
 
+export interface PendingMatch {
+  id: string
+  homeName: string | null
+  awayName: string | null
+}
+
+export interface MatchUpdate {
+  matchId: string
+  homeTeamName: string
+  awayTeamName: string
+  homeGoals: number | undefined
+  awayGoals: number | undefined
+}
+
+export function matchResults(
+  espnResults: ScrapedResult[],
+  pendingMatches: PendingMatch[]
+): { updates: MatchUpdate[]; skipped: string[] } {
+  const updates: MatchUpdate[] = []
+  const skipped: string[] = []
+
+  const finishedResults = espnResults.filter(r => r.finished)
+
+  for (const result of finishedResults) {
+    const match = pendingMatches.find(
+      m => m.homeName === result.homeTeamName && m.awayName === result.awayTeamName
+    )
+
+    if (!match) {
+      skipped.push(`${result.homeTeamName} vs ${result.awayTeamName}`)
+      continue
+    }
+
+    updates.push({
+      matchId: match.id,
+      homeTeamName: result.homeTeamName,
+      awayTeamName: result.awayTeamName,
+      homeGoals: result.homeGoals,
+      awayGoals: result.awayGoals
+    })
+  }
+
+  return { updates, skipped }
+}
+
 export async function syncMatchResults(db: Database, season: number): Promise<string[]> {
   const logs: string[] = []
 
@@ -22,14 +67,14 @@ export async function syncMatchResults(db: Database, season: number): Promise<st
     return logs
   }
 
-  const finishedResults = espnResults.filter(r => r.finished)
-  const skippedInProgress = espnResults.length - finishedResults.length
+  const finishedCount = espnResults.filter(r => r.finished).length
+  const skippedInProgress = espnResults.length - finishedCount
 
   logs.push(
-    `ESPN: ${espnResults.length} events, ${finishedResults.length} finished, ${skippedInProgress} in-progress/scheduled (ignored)`
+    `ESPN: ${espnResults.length} events, ${finishedCount} finished, ${skippedInProgress} in-progress/scheduled (ignored)`
   )
 
-  if (finishedResults.length === 0) {
+  if (finishedCount === 0) {
     return logs
   }
 
@@ -56,35 +101,27 @@ export async function syncMatchResults(db: Database, season: number): Promise<st
 
   logs.push(`DB: ${pendingMatches.length} matches without results`)
 
-  let updated = 0
+  const { updates, skipped } = matchResults(espnResults, pendingMatches)
 
-  for (const result of finishedResults) {
-    const match = pendingMatches.find(
-      m => m.homeName === result.homeTeamName && m.awayName === result.awayTeamName
-    )
+  for (const skip of skipped) {
+    logs.push(`Skip: ${skip} (not found or already has result)`)
+  }
 
-    if (!match) {
-      logs.push(
-        `Skip: ${result.homeTeamName} vs ${result.awayTeamName} (not found or already has result)`
-      )
-      continue
-    }
-
+  for (const update of updates) {
     await db
       .update(partida)
       .set({
-        golsMandante: result.homeGoals,
-        golsVisitante: result.awayGoals,
+        golsMandante: update.homeGoals,
+        golsVisitante: update.awayGoals,
         updatedAt: new Date()
       })
-      .where(and(eq(partida.id, match.id), isNull(partida.golsMandante)))
+      .where(and(eq(partida.id, update.matchId), isNull(partida.golsMandante)))
 
-    updated++
     logs.push(
-      `Updated: ${result.homeTeamName} ${result.homeGoals}-${result.awayGoals} ${result.awayTeamName}`
+      `Updated: ${update.homeTeamName} ${update.homeGoals}-${update.awayGoals} ${update.awayTeamName}`
     )
   }
 
-  logs.push(`Done: ${updated} matches updated`)
+  logs.push(`Done: ${updates.length} matches updated`)
   return logs
 }

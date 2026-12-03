@@ -1,6 +1,7 @@
 name = "minhatabela-api"
 main = "src/index.ts"
 compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_compat"]
 
 [triggers]
 crons = ["0 */6 * * *"]

@@ -1,6 +1,0 @@
-@import 'tailwindcss' source('../../../..');
-@import '@nuxt/ui';
-
-@theme {
-  --font-display: 'Anton', 'Impact', sans-serif;
-}

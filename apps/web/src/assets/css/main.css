@@ -1,1 +1,7 @@
 @import 'tailwindcss';
+
+@theme {
+  --font-display: 'Anton', 'Impact', sans-serif;
+  --color-lime-400: #a3e635;
+  --color-lime-500: #84cc16;
+}

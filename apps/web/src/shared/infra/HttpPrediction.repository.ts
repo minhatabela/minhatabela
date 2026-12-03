@@ -1,11 +1,10 @@
 import type { ApiClient } from './ApiClient'
 
 export interface PredictionResponse {
-  id: string
-  season: number
+  matchId: string
+  predictionId: string
   homeGoals?: number
   awayGoals?: number
-  predictedMatchId?: string
 }
 
 export class HttpPredictionRepository {

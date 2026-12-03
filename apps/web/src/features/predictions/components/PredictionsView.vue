@@ -1,14 +1,24 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useStandingsStore } from '@/features/standings/stores/standings.store'
+import { usePredictions } from '../composables/usePredictions'
+import { useAuth } from '@/shared/composables/useAuth'
 import RoundPagination from './RoundPagination.vue'
-import OfficialResultCard from './OfficialResultCard.vue'
+import MatchCardFactory from './MatchCardFactory.vue'
 
 const store = useStandingsStore()
+const { user } = useAuth()
+const { load: loadPredictions } = usePredictions()
 
 const currentRound = computed({
   get: () => store.currentRound,
   set: (v: number) => store.setCurrentRound(v)
+})
+
+onMounted(() => {
+  if (user.value) {
+    loadPredictions()
+  }
 })
 </script>
 
@@ -34,7 +44,7 @@ const currentRound = computed({
       v-else
       class="grid grid-cols-1 gap-3 sm:grid-cols-2"
     >
-      <OfficialResultCard
+      <MatchCardFactory
         v-for="match in store.roundMatches"
         :key="match.id"
         :match="match"

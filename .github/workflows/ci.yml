@@ -25,9 +25,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
-          cache: npm
 
-      - run: npm install
+      - run: rm -f package-lock.json && npm install
 
       - name: Lint
         run: npm run lint
@@ -50,9 +49,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
-          cache: npm
 
-      - run: npm install
+      - run: rm -f package-lock.json && npm install
 
       - name: Build web
         run: npm run build --workspace=@minhatabela/web

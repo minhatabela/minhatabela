@@ -5,41 +5,38 @@ const emit = defineEmits<{
   filter: [filters: { homeAway?: HomeAwayEnum; turnReturn?: TurnReturnEnum }]
 }>()
 
-const homeAwayOptions = [
-  { label: 'Geral', value: HomeAwayEnum.ALL },
-  { label: 'Casa', value: HomeAwayEnum.HOME },
-  { label: 'Fora', value: HomeAwayEnum.AWAY }
+const homeAwayItems = [
+  { label: 'Geral', value: String(HomeAwayEnum.ALL), icon: 'i-lucide-globe' },
+  { label: 'Casa', value: String(HomeAwayEnum.HOME), icon: 'i-lucide-home' },
+  { label: 'Fora', value: String(HomeAwayEnum.AWAY), icon: 'i-lucide-plane' }
 ]
 
-const turnReturnOptions = [
-  { label: 'Geral', value: TurnReturnEnum.BOTH },
-  { label: 'Turno', value: TurnReturnEnum.TURN },
-  { label: 'Returno', value: TurnReturnEnum.RETURN }
+const turnReturnItems = [
+  { label: 'Geral', value: String(TurnReturnEnum.BOTH) },
+  { label: 'Turno', value: String(TurnReturnEnum.TURN) },
+  { label: 'Returno', value: String(TurnReturnEnum.RETURN) }
 ]
+
+function onHomeAway(value: string) {
+  emit('filter', { homeAway: Number(value) as HomeAwayEnum })
+}
+
+function onTurnReturn(value: string) {
+  emit('filter', { turnReturn: Number(value) as TurnReturnEnum })
+}
 </script>
 
 <template>
   <div class="flex flex-wrap gap-4">
-    <div class="flex gap-1 rounded-lg bg-zinc-900 p-1">
-      <button
-        v-for="opt in homeAwayOptions"
-        :key="opt.value"
-        class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors hover:bg-zinc-800"
-        @click="emit('filter', { homeAway: opt.value })"
-      >
-        {{ opt.label }}
-      </button>
-    </div>
-
-    <div class="flex gap-1 rounded-lg bg-zinc-900 p-1">
-      <button
-        v-for="opt in turnReturnOptions"
-        :key="opt.value"
-        class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors hover:bg-zinc-800"
-        @click="emit('filter', { turnReturn: opt.value })"
-      >
-        {{ opt.label }}
-      </button>
-    </div>
+    <UTabs
+      :items="homeAwayItems"
+      :default-value="String(HomeAwayEnum.ALL)"
+      @update:model-value="onHomeAway"
+    />
+    <UTabs
+      :items="turnReturnItems"
+      :default-value="String(TurnReturnEnum.BOTH)"
+      @update:model-value="onTurnReturn"
+    />
   </div>
 </template>

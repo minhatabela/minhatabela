@@ -7,25 +7,44 @@ defineProps<{
 </script>
 
 <template>
-  <div class="rounded-lg bg-zinc-900 p-6">
+  <UCard variant="subtle">
     <div class="flex items-center gap-4">
       <img
         v-if="champion.emblem"
         :src="champion.emblem"
         :alt="champion.team"
-        class="h-12 w-12"
+        class="h-16 w-16"
       />
-      <div>
-        <div class="text-sm text-zinc-400">Líder</div>
-        <div class="text-xl font-bold">{{ champion.team }}</div>
-        <div class="text-zinc-400">{{ champion.points }} pontos — {{ champion.position }}º</div>
+      <div class="flex-1">
+        <div class="text-muted text-sm">{{ champion.clinched ? 'Campeão' : 'Líder' }}</div>
+        <div
+          class="text-2xl font-bold"
+          style="font-family: var(--font-display)"
+        >
+          {{ champion.team }}
+        </div>
+        <div class="text-muted">{{ champion.points }} pontos — {{ champion.position }}º</div>
       </div>
-      <span
+      <UBadge
         v-if="champion.clinched"
-        class="ml-auto rounded bg-lime-500/20 px-3 py-1 text-sm font-medium text-lime-400"
+        color="success"
+        variant="subtle"
+        size="lg"
       >
+        <UIcon
+          name="i-lucide-trophy"
+          class="mr-1"
+        />
         Campeão
-      </span>
+      </UBadge>
+      <UBadge
+        v-else
+        color="warning"
+        variant="subtle"
+        size="lg"
+      >
+        Em disputa
+      </UBadge>
     </div>
-  </div>
+  </UCard>
 </template>

@@ -10,37 +10,35 @@ defineProps<{
 
 <template>
   <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-    <div class="rounded-lg bg-zinc-900 p-4">
+    <UCard variant="subtle">
       <div class="text-2xl font-bold">{{ playedMatches }}</div>
-      <div class="text-xs text-zinc-400">Realizados</div>
-    </div>
-    <div class="rounded-lg bg-zinc-900 p-4">
+      <div class="text-muted text-xs">Realizados</div>
+    </UCard>
+    <UCard variant="subtle">
       <div class="text-2xl font-bold">{{ remainingMatches }}</div>
-      <div class="text-xs text-zinc-400">Restantes</div>
-    </div>
-    <div class="rounded-lg bg-zinc-900 p-4">
+      <div class="text-muted text-xs">Restantes</div>
+    </UCard>
+    <UCard variant="subtle">
       <div class="text-2xl font-bold">{{ highlights.totalGoals }}</div>
-      <div class="text-xs text-zinc-400">Gols</div>
-    </div>
-    <div class="rounded-lg bg-zinc-900 p-4">
+      <div class="text-muted text-xs">Gols</div>
+    </UCard>
+    <UCard variant="subtle">
       <div class="text-2xl font-bold">{{ highlights.goalsPerMatch }}</div>
-      <div class="text-xs text-zinc-400">Gols/jogo</div>
-    </div>
-    <div
+      <div class="text-muted text-xs">Gols/jogo</div>
+    </UCard>
+    <UCard
       v-if="highlights.bestAttack"
-      class="rounded-lg bg-zinc-900 p-4"
+      variant="subtle"
     >
       <div class="text-2xl font-bold">{{ highlights.bestAttack.value }}</div>
-      <div class="text-xs text-zinc-400">Melhor ataque ({{ highlights.bestAttack.team.team }})</div>
-    </div>
-    <div
+      <div class="text-muted text-xs">Melhor ataque ({{ highlights.bestAttack.team.team }})</div>
+    </UCard>
+    <UCard
       v-if="highlights.bestDefense"
-      class="rounded-lg bg-zinc-900 p-4"
+      variant="subtle"
     >
       <div class="text-2xl font-bold">{{ highlights.bestDefense.value }}</div>
-      <div class="text-xs text-zinc-400">
-        Melhor defesa ({{ highlights.bestDefense.team.team }})
-      </div>
-    </div>
+      <div class="text-muted text-xs">Melhor defesa ({{ highlights.bestDefense.team.team }})</div>
+    </UCard>
   </div>
 </template>

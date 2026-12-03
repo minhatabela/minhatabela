@@ -1,0 +1,26 @@
+{
+  "name": "@minhatabela/web",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@minhatabela/domain": "*",
+    "@nuxt/ui": "^3.0.0",
+    "@supabase/supabase-js": "^2.49.4",
+    "pinia": "^4.1.0",
+    "vue": "^3.5.26",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "tailwindcss": "^4.1.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.3.0"
+  }
+}

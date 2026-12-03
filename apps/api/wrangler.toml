@@ -1,0 +1,9 @@
+name = "minhatabela-api"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+[triggers]
+crons = ["0 */6 * * *"]
+
+[vars]
+SEASON = "2026"

@@ -70,5 +70,8 @@
     ],
     "*.{json,md,css,yml,yaml,html}": "prettier --write"
   },
-  "version": "1.2.0"
+  "version": "1.2.0",
+  "workspaces": [
+    "packages/*"
+  ]
 }

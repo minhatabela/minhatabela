@@ -42,8 +42,5 @@
   "workspaces": [
     "packages/*",
     "apps/*"
-  ],
-  "optionalDependencies": {
-    "@esbuild/win32-x64": "^0.28.2"
-  }
+  ]
 }

@@ -1,24 +1,36 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
+import { useToggle } from '@vueuse/shared'
 import { useStandings } from '../composables/useStandings'
 import { useStandingsStore } from '../stores/standings.store'
 import StandingsTable from './StandingsTable.vue'
-import StandingsFilter from './StandingsFilter.vue'
-import type { HomeAwayEnum, TurnReturnEnum } from '@minhatabela/domain'
+import StandingsFilterView from './StandingsFilterView.vue'
 
-const { load, applyFilters } = useStandings()
+const { load } = useStandings()
 const store = useStandingsStore()
 
-function onFilter(filters: { homeAway?: HomeAwayEnum; turnReturn?: TurnReturnEnum }) {
-  applyFilters(filters)
-}
+const [sensitive, toggleSensitive] = useToggle()
+
+const isNarrow = typeof window !== 'undefined' && window.innerWidth < 500
 
 onMounted(() => load())
 </script>
 
 <template>
-  <div class="space-y-4">
-    <StandingsFilter @filter="onFilter" />
+  <div class="w-full">
+    <div class="flex gap-4 items-center mb-4">
+      <div class="w-full flex items-center gap-4">
+        <UButton
+          size="md"
+          variant="ghost"
+          color="primary"
+          :icon="sensitive ? 'i-lucide-eye' : 'i-lucide-eye-off'"
+          @click="toggleSensitive()"
+        />
+      </div>
+
+      <StandingsFilterView />
+    </div>
 
     <div
       v-if="store.loading"
@@ -31,11 +43,15 @@ onMounted(() => load())
         class="h-10 w-full"
       />
     </div>
-
     <StandingsTable
-      v-else
+      v-else-if="store.standings.length"
       :standings="store.standings"
       :zones="store.zones"
+      :sensitive="sensitive"
+    />
+    <USkeleton
+      v-else
+      class="w-full h-full"
     />
   </div>
 </template>

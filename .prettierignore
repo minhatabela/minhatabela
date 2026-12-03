@@ -5,3 +5,7 @@ coverage
 # Local tooling:
 .claude
 supabase/.temp
+
+# Generated files
+apps/web/auto-imports.d.ts
+apps/web/components.d.ts

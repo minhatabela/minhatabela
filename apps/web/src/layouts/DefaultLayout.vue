@@ -1,54 +1,61 @@
 <script setup lang="ts">
 import { useAuth } from '@/shared/composables/useAuth'
+import LoginButton from '@/shared/components/LoginButton.vue'
+import SyncBadge from '@/shared/components/SyncBadge.vue'
+import UserDisplay from '@/shared/components/UserDisplay.vue'
 
-const { user, login, logout } = useAuth()
+const { user } = useAuth()
 </script>
 
 <template>
-  <div class="min-h-screen bg-zinc-950 text-zinc-100">
-    <header class="border-b border-zinc-800 px-6 py-4">
-      <nav class="mx-auto flex max-w-5xl items-center justify-between">
-        <RouterLink
-          to="/"
-          class="text-xl font-bold text-lime-400"
+  <UToaster />
+  <div class="flex w-full items-center justify-center">
+    <div class="flex h-20 w-full max-w-[1400px] items-center justify-between px-8 lg:px-0">
+      <RouterLink
+        to="/"
+        class="inline-block text-2xl font-bold"
+      >
+        minhatabela
+        <UBadge
+          class="absolute ml-1 rounded-full"
+          variant="subtle"
+          color="primary"
+          label="beta"
+        />
+      </RouterLink>
+      <div class="flex items-center gap-2">
+        <UButton
+          to="/temporada"
+          icon="i-lucide-trophy"
+          variant="ghost"
+          color="neutral"
+          class="rounded-full"
+          aria-label="Resumo 2026"
         >
-          minhatabela
-        </RouterLink>
-
-        <div class="flex items-center gap-4">
-          <RouterLink
-            to="/simular"
-            class="text-sm hover:text-lime-400"
-          >
-            Simular
-          </RouterLink>
-          <RouterLink
-            to="/temporada"
-            class="text-sm hover:text-lime-400"
-          >
-            Temporada
-          </RouterLink>
-
-          <button
-            v-if="!user"
-            class="rounded-lg bg-lime-500 px-3 py-1.5 text-sm font-medium text-zinc-900 hover:bg-lime-400"
-            @click="login"
-          >
-            Entrar
-          </button>
-          <button
-            v-else
-            class="text-sm text-zinc-400 hover:text-zinc-200"
-            @click="logout"
-          >
-            Sair
-          </button>
-        </div>
-      </nav>
-    </header>
-
-    <main class="mx-auto max-w-5xl px-6 py-8">
-      <slot />
-    </main>
+          <span class="hidden sm:inline">Resumo 2026</span>
+        </UButton>
+        <LoginButton v-if="!user" />
+        <template v-else>
+          <SyncBadge />
+          <UserDisplay />
+        </template>
+      </div>
+    </div>
   </div>
+
+  <div class="flex w-full justify-center">
+    <div class="w-full max-w-[1400px]">
+      <slot />
+    </div>
+  </div>
+
+  <footer class="flex justify-center py-8 text-slate-300">
+    minhatabela {{ new Date().getFullYear() }} |
+    <a
+      href="https://alexislopes.com.br"
+      target="_blank"
+      class="ml-2"
+      >alexislopes</a
+    >
+  </footer>
 </template>

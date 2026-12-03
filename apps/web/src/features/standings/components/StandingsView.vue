@@ -22,9 +22,14 @@ onMounted(() => load())
 
     <div
       v-if="store.loading"
-      class="py-8 text-center text-zinc-400"
+      class="space-y-3 py-4"
     >
-      Carregando classificação...
+      <USkeleton class="h-8 w-full" />
+      <USkeleton
+        v-for="i in 20"
+        :key="i"
+        class="h-10 w-full"
+      />
     </div>
 
     <StandingsTable

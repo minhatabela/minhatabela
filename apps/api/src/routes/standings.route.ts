@@ -3,10 +3,7 @@ import {
   StandingsComputer,
   QualificationZonesService,
   HomeAwayEnum,
-  TurnReturnEnum,
-  HomeAwayMatchesFactory,
-  TurnReturnMatchesFactory,
-  PeakRoundMatchesFactory
+  TurnReturnEnum
 } from '@minhatabela/domain'
 import type { Env } from '../env'
 import { createDb } from '../db/client'

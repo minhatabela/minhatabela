@@ -33,7 +33,9 @@ export const partida = pgTable('partida', {
 export const simulacao = pgTable('simulacao', {
   id: uuid('id').primaryKey().defaultRandom(),
   userId: uuid('user_id').notNull(),
-  partidaId: uuid('partida').notNull().references(() => partida.id),
+  partidaId: uuid('partida')
+    .notNull()
+    .references(() => partida.id),
   golsMandante: integer('gols_mandante'),
   golsVisitante: integer('gols_visitante'),
   season: integer('season').notNull().default(2026),
@@ -54,15 +56,21 @@ export const seasonQualification = pgTable('season_qualification', {
 })
 
 export const seasonQualifier = pgTable('season_qualifier', {
-  season: integer('season').notNull().references(() => seasonQualification.season),
-  team: uuid('team').notNull().references(() => clube.id),
+  season: integer('season')
+    .notNull()
+    .references(() => seasonQualification.season),
+  team: uuid('team')
+    .notNull()
+    .references(() => clube.id),
   kind: text('kind').notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow()
 })
 
 export const seasonPromotion = pgTable('season_promotion', {
   season: integer('season').notNull(),
-  team: uuid('team').notNull().references(() => clube.id),
+  team: uuid('team')
+    .notNull()
+    .references(() => clube.id),
   divisionPosition: integer('division_position').notNull(),
   route: text('route').notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow()

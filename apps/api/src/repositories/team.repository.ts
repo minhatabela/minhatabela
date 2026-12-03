@@ -7,10 +7,7 @@ export class TeamRepository {
   constructor(private db: Database) {}
 
   async findActive(): Promise<Team[]> {
-    const rows = await this.db
-      .select()
-      .from(clube)
-      .where(eq(clube.archived, false))
+    const rows = await this.db.select().from(clube).where(eq(clube.archived, false))
 
     return rows.map(row => new Team(row.id, row.nomePopular ?? '', row.escudo ?? ''))
   }

@@ -1,7 +1,7 @@
 import { eq, and } from 'drizzle-orm'
 import type { Database } from '../db/client'
-import { simulacao, partida, clube, sede } from '../db/schema'
-import { PredictedMatch, Team, Venue } from '@minhatabela/domain'
+import { simulacao } from '../db/schema'
+import { PredictedMatch, Team } from '@minhatabela/domain'
 
 export class PredictionRepository {
   constructor(private db: Database) {}
@@ -39,9 +39,7 @@ export class PredictionRepository {
     const existing = await this.db
       .select({ id: simulacao.id })
       .from(simulacao)
-      .where(
-        and(eq(simulacao.userId, input.userId), eq(simulacao.partidaId, input.matchId))
-      )
+      .where(and(eq(simulacao.userId, input.userId), eq(simulacao.partidaId, input.matchId)))
       .limit(1)
 
     if (existing.length > 0) {
@@ -71,8 +69,6 @@ export class PredictionRepository {
   }
 
   async deleteByIdAndUser(id: string, userId: string): Promise<void> {
-    await this.db
-      .delete(simulacao)
-      .where(and(eq(simulacao.id, id), eq(simulacao.userId, userId)))
+    await this.db.delete(simulacao).where(and(eq(simulacao.id, id), eq(simulacao.userId, userId)))
   }
 }

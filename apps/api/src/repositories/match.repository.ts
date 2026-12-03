@@ -32,9 +32,7 @@ export class MatchRepository {
       ? await this.db
           .select({ id: clube.id, name: clube.nomePopular, emblem: clube.escudo })
           .from(clube)
-          .where(
-            inArray(clube.id, awayTeamIds)
-          )
+          .where(inArray(clube.id, awayTeamIds))
       : []
 
     const awayMap = new Map(awayTeams.map(t => [t.id, t]))

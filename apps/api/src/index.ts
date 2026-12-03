@@ -29,7 +29,7 @@ app.get('/health', c => c.json({ status: 'ok' }))
 export default {
   fetch: app.fetch,
 
-  async scheduled(event: ScheduledEvent, env: Env) {
+  async scheduled(event: ScheduledEvent, _env: Env) {
     console.log(`Scheduled event triggered: ${event.cron}`)
   }
 }

@@ -9,13 +9,7 @@ import { Standings } from '../Standings'
 const makeTeam = (id: string) => new Team(id, id.toUpperCase(), `${id}.svg`)
 
 let matchId = 0
-const makeMatch = (
-  home: Team,
-  away: Team,
-  homeGoals?: number,
-  awayGoals?: number,
-  round = 1
-) =>
+const makeMatch = (home: Team, away: Team, homeGoals?: number, awayGoals?: number, round = 1) =>
   new Match(`m${++matchId}`, 2026, home, away, round, undefined, undefined, homeGoals, awayGoals)
 
 const defaultFilters: StandingsFiltersDto = {
@@ -32,11 +26,7 @@ describe('Standings', () => {
     const a = makeTeam('a')
     const b = makeTeam('b')
     const c = makeTeam('c')
-    const matches = [
-      makeMatch(a, b, 1, 0),
-      makeMatch(b, c, 1, 0),
-      makeMatch(c, a, 0, 2)
-    ]
+    const matches = [makeMatch(a, b, 1, 0), makeMatch(b, c, 1, 0), makeMatch(c, a, 0, 2)]
     const result = getStandings(matches, [a, b, c])
 
     expect(result.map(r => r.teamId)).toEqual(['a', 'b', 'c'])
@@ -71,11 +61,7 @@ describe('Standings', () => {
     const a = makeTeam('a')
     const b = makeTeam('b')
     const c = makeTeam('c')
-    const matches = [
-      makeMatch(a, c, 3, 0),
-      makeMatch(b, c, 1, 0),
-      makeMatch(a, b, 0, 1)
-    ]
+    const matches = [makeMatch(a, c, 3, 0), makeMatch(b, c, 1, 0), makeMatch(a, b, 0, 1)]
     const result = getStandings(matches, [a, b, c])
 
     expect(result[0]!.teamId).toBe('b')
@@ -117,10 +103,7 @@ describe('Standings', () => {
   it('excludes unscored matches from all computed stats', () => {
     const a = makeTeam('a')
     const b = makeTeam('b')
-    const matches = [
-      makeMatch(a, b, 2, 0),
-      makeMatch(a, b)
-    ]
+    const matches = [makeMatch(a, b, 2, 0), makeMatch(a, b)]
     const result = getStandings(matches, [a, b])
 
     expect(result.find(r => r.teamId === 'a')!.matches).toBe(1)

@@ -6,7 +6,17 @@ const home = new Team('home', 'Home', '')
 const away = new Team('away', 'Away', '')
 
 const makeMatch = (overrides: { homeGoals?: number; awayGoals?: number } = {}) =>
-  new PredictedMatch('match', 2026, home, away, 1, new Date(), undefined, overrides.homeGoals, overrides.awayGoals)
+  new PredictedMatch(
+    'match',
+    2026,
+    home,
+    away,
+    1,
+    new Date(),
+    undefined,
+    overrides.homeGoals,
+    overrides.awayGoals
+  )
 
 describe('PredictedMatch', () => {
   it('inherits isFinished from Match', () => {
@@ -53,7 +63,18 @@ describe('PredictedMatch', () => {
   })
 
   it('stores the predictedMatchId when provided', () => {
-    const match = new PredictedMatch('match', 2026, home, away, 1, undefined, undefined, undefined, undefined, 'pred-1')
+    const match = new PredictedMatch(
+      'match',
+      2026,
+      home,
+      away,
+      1,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      'pred-1'
+    )
     expect(match.predictedMatchId).toBe('pred-1')
   })
 })

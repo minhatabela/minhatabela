@@ -7,7 +7,7 @@ const baseProps = {
   cupGroupSlots: 1,
   cupPreliminarySlots: 1,
   sudamericanaSlots: 6,
-  relegationSlots: 4,
+  relegationSlots: 4
 }
 
 describe('QualificationRules', () => {
@@ -24,7 +24,7 @@ describe('QualificationRules', () => {
           cupGroupSlots: 1,
           cupPreliminarySlots: 1,
           sudamericanaSlots: 2,
-          relegationSlots: 2,
+          relegationSlots: 2
         })
     ).not.toThrow()
   })
@@ -38,7 +38,7 @@ describe('QualificationRules', () => {
           cupGroupSlots: 2,
           cupPreliminarySlots: 2,
           sudamericanaSlots: 6,
-          relegationSlots: 4,
+          relegationSlots: 4
         })
     ).toThrow()
   })
@@ -48,7 +48,7 @@ describe('QualificationRules', () => {
       () =>
         new QualificationRules({
           ...baseProps,
-          sudamericanaSlots: -1,
+          sudamericanaSlots: -1
         })
     ).toThrow()
   })
@@ -58,7 +58,7 @@ describe('QualificationRules', () => {
       () =>
         new QualificationRules({
           ...baseProps,
-          libertadoresGroupSlots: 1.5,
+          libertadoresGroupSlots: 1.5
         })
     ).toThrow()
   })

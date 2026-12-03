@@ -9,8 +9,7 @@ const away = new Team('a', 'Away', 'a.png')
 const finished = (id: string, round: number) =>
   new Match(id, 2025, home, away, round, undefined, undefined, 1, 0)
 
-const unfinished = (id: string, round: number) =>
-  new Match(id, 2025, home, away, round)
+const unfinished = (id: string, round: number) => new Match(id, 2025, home, away, round)
 
 describe('OfficialPredictedMatchesStrategy', () => {
   it('returns only finished official matches combined with unfinished predicted matches', () => {

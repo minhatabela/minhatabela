@@ -9,13 +9,7 @@ import { TeamStats } from '../TeamStats'
 const makeTeam = (id: string) => new Team(id, id.toUpperCase(), `${id}.svg`)
 
 let matchId = 0
-const makeMatch = (
-  home: Team,
-  away: Team,
-  homeGoals?: number,
-  awayGoals?: number,
-  round = 1
-) =>
+const makeMatch = (home: Team, away: Team, homeGoals?: number, awayGoals?: number, round = 1) =>
   new Match(`m${++matchId}`, 2026, home, away, round, undefined, undefined, homeGoals, awayGoals)
 
 const defaultFilters: StandingsFiltersDto = {
@@ -82,10 +76,7 @@ describe('TeamStats', () => {
   it('counts pro goals from home and away matches', () => {
     const team = makeTeam('a')
     const opponent = makeTeam('b')
-    const matches = [
-      makeMatch(team, opponent, 3, 1),
-      makeMatch(opponent, team, 0, 2)
-    ]
+    const matches = [makeMatch(team, opponent, 3, 1), makeMatch(opponent, team, 0, 2)]
     const stats = makeStats(team, matches)
 
     expect(stats.proGoals).toBe(5)
@@ -94,10 +85,7 @@ describe('TeamStats', () => {
   it('counts con goals from home and away matches', () => {
     const team = makeTeam('a')
     const opponent = makeTeam('b')
-    const matches = [
-      makeMatch(team, opponent, 3, 1),
-      makeMatch(opponent, team, 0, 2)
-    ]
+    const matches = [makeMatch(team, opponent, 3, 1), makeMatch(opponent, team, 0, 2)]
     const stats = makeStats(team, matches)
 
     expect(stats.conGoals).toBe(1)
@@ -106,10 +94,7 @@ describe('TeamStats', () => {
   it('computes goal difference as pro minus con', () => {
     const team = makeTeam('a')
     const opponent = makeTeam('b')
-    const matches = [
-      makeMatch(team, opponent, 3, 1),
-      makeMatch(opponent, team, 2, 0)
-    ]
+    const matches = [makeMatch(team, opponent, 3, 1), makeMatch(opponent, team, 2, 0)]
     const stats = makeStats(team, matches)
 
     expect(stats.proGoals).toBe(3)
@@ -120,10 +105,7 @@ describe('TeamStats', () => {
   it('ignores matches without scores', () => {
     const team = makeTeam('a')
     const opponent = makeTeam('b')
-    const matches = [
-      makeMatch(team, opponent, 2, 1),
-      makeMatch(team, opponent)
-    ]
+    const matches = [makeMatch(team, opponent, 2, 1), makeMatch(team, opponent)]
     const stats = makeStats(team, matches)
 
     expect(stats.matchesCount).toBe(1)
@@ -134,10 +116,7 @@ describe('TeamStats', () => {
     const team = makeTeam('a')
     const b = makeTeam('b')
     const c = makeTeam('c')
-    const matches = [
-      makeMatch(team, b, 1, 0),
-      makeMatch(b, c, 3, 3)
-    ]
+    const matches = [makeMatch(team, b, 1, 0), makeMatch(b, c, 3, 3)]
     const stats = makeStats(team, matches)
 
     expect(stats.matchesCount).toBe(1)
@@ -194,10 +173,7 @@ describe('TeamStats', () => {
       turnReturn: TurnReturnEnum.BOTH,
       peakRound: undefined
     }
-    const matches = [
-      makeMatch(team, opponent, 3, 0),
-      makeMatch(opponent, team, 1, 2)
-    ]
+    const matches = [makeMatch(team, opponent, 3, 0), makeMatch(opponent, team, 1, 2)]
     const stats = makeStats(team, matches, filters)
 
     expect(stats.matchesCount).toBe(1)
@@ -213,10 +189,7 @@ describe('TeamStats', () => {
       turnReturn: TurnReturnEnum.BOTH,
       peakRound: undefined
     }
-    const matches = [
-      makeMatch(team, opponent, 3, 0),
-      makeMatch(opponent, team, 1, 2)
-    ]
+    const matches = [makeMatch(team, opponent, 3, 0), makeMatch(opponent, team, 1, 2)]
     const stats = makeStats(team, matches, filters)
 
     expect(stats.matchesCount).toBe(1)
@@ -232,10 +205,7 @@ describe('TeamStats', () => {
       turnReturn: TurnReturnEnum.BOTH,
       peakRound: 5
     }
-    const matches = [
-      makeMatch(team, opponent, 1, 0, 3),
-      makeMatch(team, opponent, 0, 1, 7)
-    ]
+    const matches = [makeMatch(team, opponent, 1, 0, 3), makeMatch(team, opponent, 0, 1, 7)]
     const stats = makeStats(team, matches, filters)
 
     expect(stats.matchesCount).toBe(1)

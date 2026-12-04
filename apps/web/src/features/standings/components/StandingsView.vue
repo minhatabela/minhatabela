@@ -3,13 +3,34 @@ import { ref, computed, onMounted } from 'vue'
 import { useToggle } from '@vueuse/shared'
 import { useStandings } from '../composables/useStandings'
 import { useStandingsStore } from '../stores/standings.store'
+import { useAuth } from '@/shared/composables/useAuth'
+import { usePredictionsStore } from '@/features/predictions/stores/predictions.store'
 import StandingsTable from './StandingsTable.vue'
 import StandingsFilterView from './StandingsFilterView.vue'
 
 const { load } = useStandings()
 const store = useStandingsStore()
+const { user } = useAuth()
+const predictionsStore = usePredictionsStore()
 
 const [sensitive, toggleSensitive] = useToggle()
+
+const tableViewOptions = computed(() => {
+  const options = [
+    { label: 'Oficial', value: 'oficial' },
+    {
+      label: 'Simulada',
+      value: 'simulada',
+      disabled: !user.value && !predictionsStore.predictions.size
+    }
+  ]
+  if (user.value) {
+    options.push({ label: 'Oficial Simulada', value: 'oficial_simulada' })
+  }
+  return options
+})
+
+const tableView = ref(user.value ? 'oficial_simulada' : 'oficial')
 
 const isNarrow = typeof window !== 'undefined' && window.innerWidth < 500
 
@@ -18,8 +39,13 @@ onMounted(() => load())
 
 <template>
   <div class="w-full">
-    <div class="flex gap-4 items-center mb-4">
-      <div class="w-full flex items-center gap-4">
+    <div class="mb-4 flex items-center gap-4">
+      <div class="flex w-full items-center gap-4">
+        <USelect
+          v-model="tableView"
+          :class="isNarrow ? 'w-1/2' : 'w-[25%]'"
+          :items="tableViewOptions"
+        />
         <UButton
           size="md"
           variant="ghost"
@@ -51,7 +77,7 @@ onMounted(() => load())
     />
     <USkeleton
       v-else
-      class="w-full h-full"
+      class="h-full w-full"
     />
   </div>
 </template>

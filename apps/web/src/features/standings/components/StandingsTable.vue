@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import type { StandingPosition, QualificationZone } from '@minhatabela/domain'
 import PositionBadge from './PositionBadge.vue'
+import HiddenContent from './HiddenContent.vue'
 import TeamBadge from '@/shared/components/TeamBadge.vue'
 
-defineProps<{
+const { sensitive = false } = defineProps<{
   standings: StandingPosition[]
   zones: QualificationZone[]
+  sensitive?: boolean
 }>()
 
 const columns = [
@@ -48,5 +50,6 @@ const columns = [
         <span class="text-highlighted font-bold">{{ row.original.points }}</span>
       </template>
     </UTable>
+    <HiddenContent :enabled="sensitive" />
   </UCard>
 </template>

@@ -2,5 +2,6 @@
 @import '@nuxt/ui';
 
 @theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Anton', 'Impact', sans-serif;
 }

@@ -9,13 +9,17 @@ const { match } = defineProps<{
 const matchDate = computed(() => {
   if (!match.date) return undefined
   const d = new Date(match.date)
-  return d.toLocaleDateString('pt-BR', {
-    day: '2-digit',
-    month: 'short',
+  const day = d.toLocaleDateString('pt-BR', { day: 'numeric', timeZone: 'America/Sao_Paulo' })
+  const month = d
+    .toLocaleDateString('pt-BR', { month: 'short', timeZone: 'America/Sao_Paulo' })
+    .replace('.', '')
+  const time = d.toLocaleTimeString('pt-BR', {
     hour: '2-digit',
     minute: '2-digit',
-    timeZone: 'America/Sao_Paulo'
+    timeZone: 'America/Sao_Paulo',
+    hour12: false
   })
+  return `${day} ${month} ${time}`
 })
 </script>
 

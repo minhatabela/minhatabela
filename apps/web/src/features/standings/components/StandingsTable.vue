@@ -14,7 +14,7 @@ const columns = [
   { accessorKey: 'position', header: '#' },
   { accessorKey: 'team', header: 'Clube' },
   { accessorKey: 'points', header: 'PTS' },
-  { accessorKey: 'matches', header: 'J' },
+  { accessorKey: 'matches', header: 'P' },
   { accessorKey: 'diffGoals', header: 'SG' },
   { accessorKey: 'wins', header: 'V' },
   { accessorKey: 'draws', header: 'E' },

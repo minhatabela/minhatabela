@@ -4,9 +4,9 @@ import PredictionsView from '@/features/predictions/components/PredictionsView.v
 </script>
 
 <template>
-  <div class="flex flex-col xl:flex-row gap-16 lg:px-0 px-8 justify-between">
-    <StandingsView />
-    <PredictionsView />
+  <div class="flex flex-col xl:flex-row gap-16 lg:px-0 px-8 justify-between overflow-hidden">
+    <StandingsView class="min-w-0 flex-1" />
+    <PredictionsView class="min-w-0 flex-1" />
   </div>
 </template>
 

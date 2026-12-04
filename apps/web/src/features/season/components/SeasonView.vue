@@ -33,6 +33,31 @@ const routeLabel: Record<PromotionRouteEnum, string> = {
   [PromotionRouteEnum.DIRECT]: 'Acesso direto',
   [PromotionRouteEnum.PLAYOFF]: 'Acesso via playoff'
 }
+
+const cupFinalPending = computed(() => {
+  if (!summary.value) return false
+  const allZones = [
+    ...summary.value.libertadoresGroups,
+    ...summary.value.libertadoresPreliminary,
+    ...summary.value.sudamericana
+  ]
+  return allZones.some(t =>
+    t.zone.details.some(d => d.includes('finalista') || d.includes('Copa do Brasil'))
+  )
+})
+
+const alertDescription = computed(() => {
+  const parts: string[] = []
+  if (!summary.value?.finished) {
+    parts.push('As zonas refletem a tabela atual e são atualizadas a cada resultado.')
+  }
+  if (cupFinalPending.value) {
+    parts.push(
+      'A final da Copa do Brasil ainda vai definir campeão e vice, o que pode repassar vagas da Libertadores para a tabela.'
+    )
+  }
+  return parts.join(' ')
+})
 </script>
 
 <template>
@@ -69,12 +94,12 @@ const routeLabel: Record<PromotionRouteEnum, string> = {
         >
       </div>
       <UAlert
-        v-if="!summary.finished"
+        v-if="!summary.finished || cupFinalPending"
         icon="i-lucide-info"
         color="neutral"
         variant="subtle"
-        title="Resumo provisório"
-        description="As zonas refletem a tabela atual e são atualizadas a cada resultado."
+        :title="summary.finished ? 'Vagas ainda podem mudar' : 'Resumo provisório'"
+        :description="alertDescription"
       />
     </header>
 

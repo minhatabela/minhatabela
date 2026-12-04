@@ -74,14 +74,25 @@
       >
         alexislopes
       </a>
+      <span class="ml-1"> | 2.0.0 </span>
     </footer>
+
+    <Teleport to="body">
+      <CookieConsentBanner
+        v-if="!cookieConsent"
+        @accepted="cookieConsent = true"
+      />
+    </Teleport>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuth } from '@/shared/composables/useAuth'
+import CookieConsentBanner from '@/shared/components/CookieConsentBanner.vue'
+
+const cookieConsent = ref(localStorage.getItem('consent') === 'true')
 
 const router = useRouter()
 const { user } = useAuth()

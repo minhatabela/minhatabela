@@ -4,7 +4,17 @@ import ui from '@nuxt/ui/vite'
 import { resolve } from 'path'
 
 export default defineConfig({
-  plugins: [vue(), ui()],
+  plugins: [
+    vue(),
+    ui({
+      ui: {
+        colors: {
+          primary: 'lime',
+          neutral: 'zinc'
+        }
+      }
+    })
+  ],
   resolve: {
     alias: {
       '@': resolve(import.meta.dirname, 'src'),

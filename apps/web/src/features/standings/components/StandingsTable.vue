@@ -28,11 +28,12 @@ const columns = [
 <template>
   <UCard
     variant="subtle"
-    class="relative"
+    class="relative overflow-hidden"
   >
     <UTable
       :columns="columns"
       :data="standings"
+      class="[&_table]:table-fixed"
     >
       <template #position-cell="{ row }">
         <PositionBadge

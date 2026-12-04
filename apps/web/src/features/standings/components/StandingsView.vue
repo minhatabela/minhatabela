@@ -16,18 +16,23 @@ const predictionsStore = usePredictionsStore()
 const [sensitive, toggleSensitive] = useToggle()
 
 const tableViewOptions = computed(() => {
-  const options = [
+  if (user.value) {
+    return [
+      { label: 'Oficial Simulada', value: 'oficial_simulada' },
+      { label: 'Simulada', value: 'simulada' },
+      { label: 'Oficial', value: 'oficial' }
+    ]
+  }
+  return [
+    { label: 'Simulada', value: 'simulada' },
     { label: 'Oficial', value: 'oficial' },
     {
-      label: 'Simulada',
-      value: 'simulada',
-      disabled: !user.value && !predictionsStore.predictions.size
+      label: 'Oficial Simulada',
+      value: 'oficial_simulada',
+      disabled: true,
+      icon: 'i-lucide-lock-keyhole'
     }
   ]
-  if (user.value) {
-    options.push({ label: 'Oficial Simulada', value: 'oficial_simulada' })
-  }
-  return options
 })
 
 const tableView = ref(user.value ? 'oficial_simulada' : 'oficial')

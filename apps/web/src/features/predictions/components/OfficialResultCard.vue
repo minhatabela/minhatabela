@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 import { computed } from 'vue'
 import type { MatchResponse } from '@/shared/infra/HttpMatch.repository'
 
@@ -25,39 +25,27 @@ const matchDate = computed(() => {
     class="flex items-center justify-center gap-2"
   >
     <div class="flex w-full justify-between pb-2">
-      <div class="flex gap-2 pb-2">
-        <span
-          v-if="matchDate"
-          class="text-xs text-slate-400"
-          >{{ matchDate }}</span
-        >
-        <span
-          v-if="match.venue"
-          class="text-xs text-slate-400"
-          >{{ match.venue.name }}</span
-        >
+      <div class="pb-2 flex justify-between gap-2">
+        <span class="text-xs text-slate-400">{{ matchDate }}</span>
+        <span class="text-xs text-slate-400">{{ match.venue?.name }}</span>
       </div>
     </div>
-    <div class="mt-3 flex items-center justify-center gap-4">
+    <div class="flex gap-4 items-center justify-center mt-3">
       <UTooltip :text="match.homeTeam.name">
         <img
           class="w-7"
           :src="match.homeTeam.emblem"
-          :alt="match.homeTeam.name"
+          alt=""
         />
       </UTooltip>
-      <span class="w-20 px-4 text-center text-3xl">
-        {{ match.homeGoals ?? '-' }}
-      </span>
+      <span class="text-3xl px-4 w-20 text-center">{{ match.homeGoals }}</span>
       X
-      <span class="w-20 px-4 text-center text-3xl">
-        {{ match.awayGoals ?? '-' }}
-      </span>
+      <span class="text-3xl px-4 w-20 text-center">{{ match.awayGoals }}</span>
       <UTooltip :text="match.awayTeam.name">
         <img
           class="w-7"
           :src="match.awayTeam.emblem"
-          :alt="match.awayTeam.name"
+          alt=""
         />
       </UTooltip>
     </div>

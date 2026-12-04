@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useToggle } from '@vueuse/shared'
+import { useWindowSize } from '@vueuse/core'
 import { useStandings } from '../composables/useStandings'
 import { useStandingsStore } from '../stores/standings.store'
 import { useAuth } from '@/shared/composables/useAuth'
@@ -14,6 +15,8 @@ const { user } = useAuth()
 const predictionsStore = usePredictionsStore()
 
 const [sensitive, toggleSensitive] = useToggle()
+
+const { width } = useWindowSize()
 
 const tableViewOptions = computed(() => {
   if (user.value) {
@@ -37,8 +40,6 @@ const tableViewOptions = computed(() => {
 
 const tableView = ref(user.value ? 'oficial_simulada' : 'oficial')
 
-const isNarrow = typeof window !== 'undefined' && window.innerWidth < 500
-
 onMounted(() => load())
 </script>
 
@@ -48,7 +49,7 @@ onMounted(() => load())
       <div class="flex w-full items-center gap-4">
         <USelect
           v-model="tableView"
-          :class="isNarrow ? 'w-1/2' : 'w-[25%]'"
+          :class="width < 500 ? 'w-1/2' : 'w-[25%]'"
           :items="tableViewOptions"
         />
         <UButton

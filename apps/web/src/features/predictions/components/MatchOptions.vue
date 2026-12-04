@@ -36,7 +36,7 @@ function clearPrediction() {
       <template #content>
         <div class="flex flex-col">
           <span
-            class="flex cursor-pointer items-center gap-2 px-4 py-2 hover:bg-slate-700"
+            class="flex cursor-pointer items-center gap-2 px-4 py-2 dark:hover:bg-slate-700 hover:bg-slate-100"
             @click="emit('assignHomeWin')"
           >
             <img
@@ -47,7 +47,7 @@ function clearPrediction() {
             {{ match.homeTeam.name }} vence
           </span>
           <span
-            class="flex cursor-pointer items-center gap-2 px-4 py-2 hover:bg-slate-700"
+            class="flex cursor-pointer items-center gap-2 px-4 py-2 dark:hover:bg-slate-700 hover:bg-slate-100"
             @click="emit('assignAwayWin')"
           >
             <img
@@ -58,7 +58,7 @@ function clearPrediction() {
             {{ match.awayTeam.name }} vence
           </span>
           <span
-            class="flex cursor-pointer items-center gap-2 px-4 py-2 hover:bg-slate-700"
+            class="flex cursor-pointer items-center gap-2 px-4 py-2 dark:hover:bg-slate-700 hover:bg-slate-100"
             @click="emit('declareDraw')"
           >
             <UIcon
@@ -73,7 +73,7 @@ function clearPrediction() {
           />
           <span
             v-if="!confirm && predictedMatch"
-            class="flex cursor-pointer items-center gap-2 px-4 py-2 text-red-500 hover:bg-slate-700"
+            class="flex cursor-pointer items-center gap-2 px-4 py-2 text-red-500 dark:hover:bg-slate-700 hover:bg-slate-100"
             @click="confirm = true"
           >
             <UIcon
@@ -84,7 +84,7 @@ function clearPrediction() {
           </span>
           <span
             v-if="confirm"
-            class="flex cursor-pointer items-center gap-2 px-4 py-2 text-amber-500 hover:bg-slate-700"
+            class="flex cursor-pointer items-center gap-2 px-4 py-2 text-amber-500 dark:hover:bg-slate-700 hover:bg-slate-100"
             @click="clearPrediction"
           >
             <UIcon

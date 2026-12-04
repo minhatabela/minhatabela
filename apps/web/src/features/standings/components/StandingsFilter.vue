@@ -1,42 +1,69 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+import type { TabsItem } from '@nuxt/ui'
+import { useStandingsStore } from '@/features/standings/stores/standings.store'
 import { HomeAwayEnum, TurnReturnEnum } from '@minhatabela/domain'
+import RoundPicker from '@/shared/components/RoundPicker.vue'
 
-const emit = defineEmits<{
-  filter: [filters: { homeAway?: HomeAwayEnum; turnReturn?: TurnReturnEnum }]
-}>()
+const homeAwayFilterItems = ref<TabsItem[]>([
+  {
+    label: 'Tudo',
+    icon: 'i-lucide-circle',
+    value: HomeAwayEnum.ALL
+  },
+  {
+    label: 'Casa',
+    icon: 'i-lucide-house',
+    value: HomeAwayEnum.HOME
+  },
+  {
+    label: 'Fora',
+    icon: 'i-lucide-plane',
+    value: HomeAwayEnum.AWAY
+  }
+])
 
-const homeAwayItems = [
-  { label: 'Geral', value: String(HomeAwayEnum.ALL), icon: 'i-lucide-globe' },
-  { label: 'Casa', value: String(HomeAwayEnum.HOME), icon: 'i-lucide-home' },
-  { label: 'Fora', value: String(HomeAwayEnum.AWAY), icon: 'i-lucide-plane' }
-]
-
-const turnReturnItems = [
-  { label: 'Geral', value: String(TurnReturnEnum.BOTH) },
-  { label: 'Turno', value: String(TurnReturnEnum.TURN) },
-  { label: 'Returno', value: String(TurnReturnEnum.RETURN) }
-]
-
-function onHomeAway(value: string) {
-  emit('filter', { homeAway: Number(value) as HomeAwayEnum })
-}
-
-function onTurnReturn(value: string) {
-  emit('filter', { turnReturn: Number(value) as TurnReturnEnum })
-}
+const turnReturnItems = ref<TabsItem[]>([
+  {
+    label: 'Tudo',
+    icon: 'i-lucide-circle',
+    value: TurnReturnEnum.BOTH
+  },
+  {
+    label: 'Turno',
+    icon: 'i-lucide-corner-up-right',
+    value: TurnReturnEnum.TURN
+  },
+  {
+    label: 'Returno',
+    icon: 'i-lucide-corner-down-left',
+    value: TurnReturnEnum.RETURN
+  }
+])
 </script>
 
 <template>
-  <div class="flex flex-wrap gap-4">
+  <div class="p-4 flex flex-col gap-2">
+    <p>Mandante</p>
     <UTabs
-      :items="homeAwayItems"
-      :default-value="String(HomeAwayEnum.ALL)"
-      @update:model-value="onHomeAway"
+      v-model="useStandingsStore().filters.homeAway"
+      :items="homeAwayFilterItems"
+      class="w-full"
+      size="xs"
     />
+
+    Fase
     <UTabs
+      v-model="useStandingsStore().filters.turnReturn"
       :items="turnReturnItems"
-      :default-value="String(TurnReturnEnum.BOTH)"
-      @update:model-value="onTurnReturn"
+      class="w-full"
+      size="xs"
+    />
+
+    Rodada {{ useStandingsStore().filters.peakRound }}
+    <RoundPicker
+      v-model="useStandingsStore().filters.peakRound"
+      fill-previous
     />
   </div>
 </template>

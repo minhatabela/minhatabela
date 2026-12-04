@@ -10,44 +10,30 @@ const store = useStandingsStore()
 const { user } = useAuth()
 const { load: loadPredictions } = usePredictions()
 
-const currentRound = computed({
-  get: () => store.currentRound,
-  set: (v: number) => store.setCurrentRound(v)
-})
-
-onMounted(() => {
-  if (user.value) {
-    loadPredictions()
-  }
-})
+const roundMatches = computed(() => store.roundMatches)
 </script>
 
 <template>
-  <div class="space-y-4">
-    <RoundPagination
-      v-model="currentRound"
-      :max="38"
-    />
-
+  <div class="flex w-full flex-col gap-4">
+    <RoundPagination v-model="store.currentRound!" />
     <div
-      v-if="store.loading"
-      class="space-y-3"
+      v-if="roundMatches.length"
+      class="grid grid-cols-1 gap-4 sm:grid-cols-2"
+    >
+      <MatchCardFactory
+        v-for="match in roundMatches"
+        :key="match.id"
+        :match="match"
+      />
+    </div>
+    <div
+      v-else
+      class="grid lg:grid-cols-2 gap-4"
     >
       <USkeleton
         v-for="i in 10"
         :key="i"
-        class="h-24 w-full"
-      />
-    </div>
-
-    <div
-      v-else
-      class="grid grid-cols-1 gap-3 sm:grid-cols-2"
-    >
-      <MatchCardFactory
-        v-for="match in store.roundMatches"
-        :key="match.id"
-        :match="match"
+        class="w-full h-24"
       />
     </div>
   </div>

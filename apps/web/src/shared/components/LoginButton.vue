@@ -7,8 +7,8 @@ const { login } = useAuth()
 <template>
   <UBadge
     variant="subtle"
-    icon="i-lucide-log-in"
-    class="cursor-pointer rounded-full"
+    icon="i-mdi-anonymous"
+    class="rounded-full cursor-pointer"
     size="lg"
     trailing-icon="i-lucide-chevron-right"
     @click="login"

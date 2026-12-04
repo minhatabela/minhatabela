@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { usePredictionsStore } from '@/features/predictions/stores/predictions.store'
-
-const store = usePredictionsStore()
 </script>
 
 <template>
   <TransitionGroup name="list">
     <UIcon
-      v-if="store.syncing"
+      v-if="usePredictionsStore().syncing"
       :key="1"
       name="i-lucide-refresh-ccw"
       class="animate-spin"
@@ -16,7 +14,8 @@ const store = usePredictionsStore()
       v-else
       :key="2"
       name="i-lucide-cloud-check"
-      class="text-green-500"
+      mode="svg"
+      class="text-success"
     />
   </TransitionGroup>
 </template>
@@ -30,6 +29,7 @@ const store = usePredictionsStore()
 .list-leave-to {
   opacity: 0;
 }
+
 .list-leave-active {
   position: absolute;
 }

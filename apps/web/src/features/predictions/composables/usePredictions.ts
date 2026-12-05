@@ -1,8 +1,7 @@
 import { inject } from 'vue'
 import { usePredictionsStore } from '../stores/predictions.store'
 import { predictionRepoKey } from '@/shared/infra/providers'
-
-const SEASON = 2026
+import { useActiveSeason } from '@/shared/composables/useActiveSeason'
 
 export function usePredictions() {
   const store = usePredictionsStore()
@@ -11,7 +10,8 @@ export function usePredictions() {
   async function load() {
     store.syncing = true
     try {
-      const predictions = await repo.findByUser(SEASON)
+      const season = await useActiveSeason().load()
+      const predictions = await repo.findByUser(season!)
       store.setPredictions(predictions)
     } finally {
       store.syncing = false

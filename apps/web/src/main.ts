@@ -8,7 +8,8 @@ import {
   standingsRepoKey,
   matchRepoKey,
   predictionRepoKey,
-  seasonRepoKey
+  seasonRepoKey,
+  scheduleStrengthRepoKey
 } from './shared/infra/providers'
 import { useAuth } from './shared/composables/useAuth'
 import './assets/css/main.css'
@@ -26,5 +27,6 @@ app.provide(standingsRepoKey, repos.standings)
 app.provide(matchRepoKey, repos.matches)
 app.provide(predictionRepoKey, repos.predictions)
 app.provide(seasonRepoKey, repos.season)
+app.provide(scheduleStrengthRepoKey, repos.scheduleStrength)
 
 app.mount('#app')

@@ -10,6 +10,8 @@ export { QualificationZonesService } from './services/QualificationZones.service
 export type { ZoneTeam } from './services/QualificationZones.service'
 export { SeasonSummaryService } from './services/SeasonSummary.service'
 export type { SeasonSummaryInput } from './services/SeasonSummary.service'
+export { ScheduleStrengthService } from './services/ScheduleStrength.service'
+export type { ScheduleStrengthResult } from './services/ScheduleStrength.service'
 
 export { HomeAwayMatchesFactory } from './factories/HomeAwayMatches.factory'
 export { TurnReturnMatchesFactory } from './factories/TurnReturnMatches.factory'

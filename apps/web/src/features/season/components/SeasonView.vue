@@ -5,6 +5,7 @@ import { PromotionRouteEnum } from '@minhatabela/domain'
 import { useSeason } from '../composables/useSeason'
 import ChampionHero from './ChampionHero.vue'
 import HighlightsGrid from './HighlightsGrid.vue'
+import ScheduleStrengthTable from './ScheduleStrengthTable.vue'
 import ZoneSection from './ZoneSection.vue'
 import SeasonTeamRow from './SeasonTeamRow.vue'
 import NextSeasonGrid from './NextSeasonGrid.vue'
@@ -215,6 +216,8 @@ const alertDescription = computed(() => {
         </p>
       </ZoneSection>
     </div>
+
+    <ScheduleStrengthTable />
 
     <HighlightsGrid
       :highlights="summary.highlights"

@@ -1,14 +1,10 @@
 <script lang="ts" setup>
 import { ref, onMounted, onUnmounted, inject, computed, nextTick } from 'vue'
-import { useRouter } from 'vue-router'
-import { useAuth } from '@/shared/composables/useAuth'
 import { standingsRepoKey, seasonRepoKey } from '@/shared/infra/providers'
 import type { StandingPosition, SeasonSummary } from '@minhatabela/domain'
 import { HomeAwayEnum, TurnReturnEnum } from '@minhatabela/domain'
 import CookieConsentBanner from '@/shared/components/CookieConsentBanner.vue'
 
-const router = useRouter()
-const { user } = useAuth()
 const cookieConsent = ref(localStorage.getItem('consent') === 'true')
 const standingsRepo = inject(standingsRepoKey)!
 const seasonRepo = inject(seasonRepoKey)!
@@ -156,11 +152,6 @@ function animateCounter(
 let observer: IntersectionObserver | undefined
 
 onMounted(async () => {
-  if (user.value) {
-    router.push('/simular')
-    return
-  }
-
   startSimLoop()
 
   try {

@@ -9,6 +9,7 @@ import { predictions } from './routes/predictions.route'
 import { createDb } from './db/client'
 import { syncMatchResults } from './workers/sync-results'
 import { seedSeason } from './workers/seed-season'
+import { rotateClubs } from './workers/rotate-clubs'
 import { SeasonRepository } from './repositories/season.repository'
 
 const app = new Hono<{ Bindings: Env }>()
@@ -51,6 +52,33 @@ app.post('/api/seed-season', async c => {
   return c.json({ logs })
 })
 
+app.post('/api/rotate-clubs', async c => {
+  const db = createDb(c.env.DATABASE_URL)
+  const repo = new SeasonRepository(db)
+  const body = await c.req.json<{ season?: number }>().catch(() => ({ season: undefined }))
+  const previousSeason = body.season ?? (await repo.findActiveSeason())
+  const logs = await rotateClubs(db, previousSeason)
+  return c.json({ logs })
+})
+
+app.post('/api/prepare-season', async c => {
+  const db = createDb(c.env.DATABASE_URL)
+  const repo = new SeasonRepository(db)
+  const body = await c.req.json<{ season?: number }>().catch(() => ({ season: undefined }))
+  const newYear = body.season ?? new Date().getFullYear()
+  const previousYear = newYear - 1
+
+  const allLogs: string[] = [`--- Preparing season ${newYear} ---`]
+
+  const rotateLogs = await rotateClubs(db, previousYear)
+  allLogs.push(...rotateLogs)
+
+  const seedLogs = await seedSeason(db, newYear)
+  allLogs.push(...seedLogs)
+
+  return c.json({ logs: allLogs })
+})
+
 app.get('/health', c => c.json({ status: 'ok' }))
 
 export default {
@@ -62,8 +90,13 @@ export default {
 
     if (event.cron === '0 0 1 1 *') {
       const year = new Date().getFullYear()
-      const logs = await seedSeason(db, year)
-      console.log('[seed]', logs.join('\n'))
+      const previousYear = year - 1
+
+      const rotateLogs = await rotateClubs(db, previousYear)
+      console.log('[rotate]', rotateLogs.join('\n'))
+
+      const seedLogs = await seedSeason(db, year)
+      console.log('[seed]', seedLogs.join('\n'))
       return
     }
 

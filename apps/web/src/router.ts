@@ -5,8 +5,7 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      component: () => import('@/pages/HomePage.vue'),
-      meta: { layout: false }
+      component: () => import('@/pages/HomePage.vue')
     },
     {
       path: '/simular',

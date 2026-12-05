@@ -14,7 +14,7 @@ const app = new Hono<{ Bindings: Env }>()
 app.use(
   '*',
   cors({
-    origin: ['https://minhatabela.com', 'http://localhost:3000'],
+    origin: ['https://minhatabela.com', 'http://localhost:3000', 'http://localhost:5173'],
     allowMethods: ['GET', 'PUT', 'DELETE', 'POST', 'OPTIONS'],
     allowHeaders: ['Content-Type', 'Authorization']
   })

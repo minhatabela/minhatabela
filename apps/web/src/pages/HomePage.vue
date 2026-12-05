@@ -219,28 +219,6 @@ const pastMatches = computed(() =>
 
 <template>
   <div>
-    <!-- Banner campeão -->
-    <div
-      v-if="champion?.clinched"
-      class="flex items-center justify-center gap-2 bg-primary/5 px-4 py-2 text-center text-sm"
-    >
-      <UIcon
-        name="i-lucide-trophy"
-        class="text-primary"
-      />
-      <span>
-        Temporada 2026 encerrada —
-        <strong class="text-highlighted">{{ champion.team }}</strong> campeão com
-        {{ champion.points }} pontos
-      </span>
-      <RouterLink
-        to="/temporada"
-        class="ml-1 text-primary hover:underline"
-      >
-        Ver resumo →
-      </RouterLink>
-    </div>
-
     <!-- Hero -->
     <section class="reveal relative overflow-hidden px-8 pb-6 pt-16 text-center sm:pt-24 lg:px-0">
       <div class="hero-glow pointer-events-none absolute inset-0 -z-10"></div>

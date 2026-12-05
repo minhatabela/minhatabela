@@ -6,6 +6,7 @@ import { matches } from './routes/matches.route'
 import { standings } from './routes/standings.route'
 import { season } from './routes/season.route'
 import { predictions } from './routes/predictions.route'
+import { scheduleStrength } from './routes/schedule-strength.route'
 import { createDb } from './db/client'
 import { syncMatchResults } from './workers/sync-results'
 import { seedSeason } from './workers/seed-season'
@@ -28,6 +29,7 @@ app.route('/api/matches', matches)
 app.route('/api/standings', standings)
 app.route('/api/season', season)
 app.route('/api/predictions', predictions)
+app.route('/api/schedule-strength', scheduleStrength)
 
 app.get('/api/active-season', async c => {
   const db = createDb(c.env.DATABASE_URL)

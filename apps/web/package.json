@@ -12,7 +12,7 @@
     "@minhatabela/domain": "*",
     "@nuxt/ui": "^3.0.0",
     "@supabase/supabase-js": "^2.49.4",
-    "@vueuse/core": "^15.1.0",
+    "@vueuse/core": "^13.9.0",
     "pinia": "^4.1.0",
     "vue": "^3.5.26",
     "vue-router": "^4.6.4"

@@ -36,47 +36,22 @@ app.get('/api/active-season', async c => {
   return c.json({ season: activeSeason })
 })
 
-app.post('/api/sync-results', async c => {
-  const db = createDb(c.env.DATABASE_URL)
-  const repo = new SeasonRepository(db)
-  const activeSeason = await repo.findActiveSeason()
-  const logs = await syncMatchResults(db, activeSeason)
-  return c.json({ logs })
-})
-
-app.post('/api/seed-season', async c => {
-  const db = createDb(c.env.DATABASE_URL)
-  const body = await c.req.json<{ season?: number }>().catch(() => ({ season: undefined }))
-  const year = body.season ?? new Date().getFullYear()
-  const logs = await seedSeason(db, year)
-  return c.json({ logs })
-})
-
-app.post('/api/rotate-clubs', async c => {
-  const db = createDb(c.env.DATABASE_URL)
-  const repo = new SeasonRepository(db)
-  const body = await c.req.json<{ season?: number }>().catch(() => ({ season: undefined }))
-  const previousSeason = body.season ?? (await repo.findActiveSeason())
-  const logs = await rotateClubs(db, previousSeason)
-  return c.json({ logs })
-})
-
 app.post('/api/prepare-season', async c => {
+  const secret = c.req.header('Authorization')?.replace('Bearer ', '')
+  if (!c.env.ADMIN_SECRET || secret !== c.env.ADMIN_SECRET) {
+    return c.json({ error: 'Unauthorized' }, 401)
+  }
+
   const db = createDb(c.env.DATABASE_URL)
-  const repo = new SeasonRepository(db)
   const body = await c.req.json<{ season?: number }>().catch(() => ({ season: undefined }))
   const newYear = body.season ?? new Date().getFullYear()
   const previousYear = newYear - 1
 
-  const allLogs: string[] = [`--- Preparing season ${newYear} ---`]
+  const logs: string[] = [`--- Preparing season ${newYear} ---`]
+  logs.push(...(await rotateClubs(db, previousYear)))
+  logs.push(...(await seedSeason(db, newYear)))
 
-  const rotateLogs = await rotateClubs(db, previousYear)
-  allLogs.push(...rotateLogs)
-
-  const seedLogs = await seedSeason(db, newYear)
-  allLogs.push(...seedLogs)
-
-  return c.json({ logs: allLogs })
+  return c.json({ logs })
 })
 
 app.get('/health', c => c.json({ status: 'ok' }))

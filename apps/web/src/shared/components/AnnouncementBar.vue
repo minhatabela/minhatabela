@@ -58,9 +58,10 @@ onMounted(() => load())
 
 <style scoped>
 .announcement-bar {
-  background: rgba(132, 204, 22, 0.06);
-  border-bottom: 1px solid rgba(132, 204, 22, 0.1);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: rgba(132, 204, 22, 0.08);
+  border-bottom: 1px solid rgba(132, 204, 22, 0.15);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  height: 32px;
 }
 </style>

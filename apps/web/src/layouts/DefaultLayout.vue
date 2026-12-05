@@ -32,7 +32,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
   <header
     class="glass-nav fixed left-0 right-0 z-50 transition-all duration-300"
-    :class="[scrolled ? 'glass-nav--scrolled' : '', showAnnouncement ? 'top-[30px]' : 'top-0']"
+    :class="[scrolled ? 'glass-nav--scrolled' : '', showAnnouncement ? 'top-[32px]' : 'top-0']"
   >
     <div class="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-8 lg:px-0">
       <RouterLink
@@ -42,7 +42,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
         <img
           src="/favicon.svg"
           alt="minhatabela"
-          class="h-7 w-7"
+          class="nav-logo h-7 w-7"
         />
         <span class="text-lg font-semibold tracking-tight">minhatabela</span>
       </RouterLink>
@@ -80,7 +80,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
   <div
     class="flex w-full justify-center transition-[padding] duration-300"
-    :class="showAnnouncement ? 'pt-[110px]' : 'pt-20'"
+    :class="showAnnouncement ? 'pt-[112px]' : 'pt-20'"
   >
     <div class="w-full max-w-[1400px]">
       <slot />
@@ -100,53 +100,73 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 <style scoped>
 .glass-nav {
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
   border-bottom: 1px solid transparent;
   border-image: linear-gradient(
       90deg,
       transparent,
-      rgba(132, 204, 22, 0.1) 30%,
-      rgba(132, 204, 22, 0.15) 50%,
-      rgba(132, 204, 22, 0.1) 70%,
+      rgba(132, 204, 22, 0.15) 25%,
+      rgba(132, 204, 22, 0.25) 50%,
+      rgba(132, 204, 22, 0.15) 75%,
       transparent
     )
     1;
-  box-shadow: 0 1px rgba(132, 204, 22, 0.03);
-}
-
-:root .glass-nav {
-  background: rgba(255, 255, 255, 0.7);
-}
-:root.dark .glass-nav,
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) .glass-nav {
-    background: rgba(9, 9, 11, 0.6);
-  }
+  box-shadow: 0 1px rgba(132, 204, 22, 0.05);
 }
 
 .glass-nav--scrolled {
-  box-shadow:
-    0 1px rgba(132, 204, 22, 0.06),
-    0 8px 32px -12px rgba(0, 0, 0, 0.3);
   border-image: linear-gradient(
       90deg,
       transparent,
-      rgba(132, 204, 22, 0.15) 30%,
-      rgba(132, 204, 22, 0.25) 50%,
-      rgba(132, 204, 22, 0.15) 70%,
+      rgba(132, 204, 22, 0.2) 25%,
+      rgba(132, 204, 22, 0.35) 50%,
+      rgba(132, 204, 22, 0.2) 75%,
       transparent
     )
     1;
 }
 
+/* Light mode */
+:root .glass-nav {
+  background: rgba(255, 255, 255, 0.7);
+}
 :root .glass-nav--scrolled {
   background: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 1px rgba(132, 204, 22, 0.08),
+    0 8px 32px -12px rgba(0, 0, 0, 0.1);
 }
-:root.dark .glass-nav--scrolled,
+
+/* Dark mode */
+:root.dark .glass-nav {
+  background: rgba(9, 9, 11, 0.35);
+}
+:root.dark .glass-nav--scrolled {
+  background: rgba(9, 9, 11, 0.6);
+  box-shadow:
+    0 1px rgba(132, 204, 22, 0.08),
+    0 8px 32px -12px rgba(0, 0, 0, 0.6);
+}
 @media (prefers-color-scheme: dark) {
+  :root:not(.light) .glass-nav {
+    background: rgba(9, 9, 11, 0.35);
+  }
   :root:not(.light) .glass-nav--scrolled {
-    background: rgba(9, 9, 11, 0.8);
+    background: rgba(9, 9, 11, 0.6);
+    box-shadow:
+      0 1px rgba(132, 204, 22, 0.08),
+      0 8px 32px -12px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* Logo: invert in dark mode */
+:root.dark .nav-logo {
+  filter: brightness(0) invert(1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .nav-logo {
+    filter: brightness(0) invert(1);
   }
 }
 </style>

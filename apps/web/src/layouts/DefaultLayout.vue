@@ -47,7 +47,6 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
           variant="ghost"
           color="neutral"
           size="sm"
-          icon="i-lucide-trophy"
           class="rounded-full"
         >
           Temporada
@@ -64,7 +63,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
     </div>
   </header>
 
-  <div class="flex w-full justify-center pt-16">
+  <div class="flex w-full justify-center pt-20">
     <div class="w-full max-w-[1400px]">
       <slot />
     </div>

@@ -8,6 +8,8 @@ import { season } from './routes/season.route'
 import { predictions } from './routes/predictions.route'
 import { createDb } from './db/client'
 import { syncMatchResults } from './workers/sync-results'
+import { seedSeason } from './workers/seed-season'
+import { SeasonRepository } from './repositories/season.repository'
 
 const app = new Hono<{ Bindings: Env }>()
 
@@ -26,10 +28,26 @@ app.route('/api/standings', standings)
 app.route('/api/season', season)
 app.route('/api/predictions', predictions)
 
+app.get('/api/active-season', async c => {
+  const db = createDb(c.env.DATABASE_URL)
+  const repo = new SeasonRepository(db)
+  const activeSeason = await repo.findActiveSeason()
+  return c.json({ season: activeSeason })
+})
+
 app.post('/api/sync-results', async c => {
   const db = createDb(c.env.DATABASE_URL)
-  const seasonNum = Number(c.env.SEASON)
-  const logs = await syncMatchResults(db, seasonNum)
+  const repo = new SeasonRepository(db)
+  const activeSeason = await repo.findActiveSeason()
+  const logs = await syncMatchResults(db, activeSeason)
+  return c.json({ logs })
+})
+
+app.post('/api/seed-season', async c => {
+  const db = createDb(c.env.DATABASE_URL)
+  const body = await c.req.json<{ season?: number }>().catch(() => ({ season: undefined }))
+  const year = body.season ?? new Date().getFullYear()
+  const logs = await seedSeason(db, year)
   return c.json({ logs })
 })
 
@@ -38,10 +56,19 @@ app.get('/health', c => c.json({ status: 'ok' }))
 export default {
   fetch: app.fetch,
 
-  async scheduled(_event: ScheduledEvent, env: Env) {
+  async scheduled(event: ScheduledEvent, env: Env) {
     const db = createDb(env.DATABASE_URL)
-    const seasonNum = Number(env.SEASON)
-    const logs = await syncMatchResults(db, seasonNum)
-    console.log(logs.join('\n'))
+    const repo = new SeasonRepository(db)
+
+    if (event.cron === '0 0 1 1 *') {
+      const year = new Date().getFullYear()
+      const logs = await seedSeason(db, year)
+      console.log('[seed]', logs.join('\n'))
+      return
+    }
+
+    const activeSeason = await repo.findActiveSeason()
+    const logs = await syncMatchResults(db, activeSeason)
+    console.log('[sync]', logs.join('\n'))
   }
 }

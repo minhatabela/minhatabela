@@ -4,7 +4,4 @@ compatibility_date = "2025-06-01"
 compatibility_flags = ["nodejs_compat"]
 
 [triggers]
-crons = ["0 */6 * * *"]
-
-[vars]
-SEASON = "2026"
+crons = ["0 */6 * * *", "0 0 1 1 *"]

@@ -1,8 +1,7 @@
 import { inject } from 'vue'
 import { useStandingsStore } from '../stores/standings.store'
 import { standingsRepoKey, matchRepoKey } from '@/shared/infra/providers'
-
-const SEASON = 2026
+import { useActiveSeason } from '@/shared/composables/useActiveSeason'
 
 export function useStandings() {
   const store = useStandingsStore()
@@ -12,9 +11,10 @@ export function useStandings() {
   async function load() {
     store.loading = true
     try {
+      const season = await useActiveSeason().load()
       const [{ standings, zones }, allMatches] = await Promise.all([
-        repo.getWithZones(SEASON, store.filters),
-        matchRepo.findBySeason(SEASON)
+        repo.getWithZones(season!, store.filters),
+        matchRepo.findBySeason(season!)
       ])
       store.setStandings(standings)
       store.setZones(zones)

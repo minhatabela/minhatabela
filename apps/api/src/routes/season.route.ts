@@ -12,12 +12,14 @@ import { MatchRepository } from '../repositories/match.repository'
 import { TeamRepository } from '../repositories/team.repository'
 import { QualificationRepository } from '../repositories/qualification.repository'
 import { PromotionRepository } from '../repositories/promotion.repository'
+import { SeasonRepository } from '../repositories/season.repository'
 
 const season = new Hono<{ Bindings: Env }>()
 
 season.get('/summary', async c => {
   const db = createDb(c.env.DATABASE_URL)
-  const seasonNum = Number(c.req.query('season') ?? c.env.SEASON)
+  const seasonNum =
+    Number(c.req.query('season') || '') || (await new SeasonRepository(db).findActiveSeason())
 
   const matchRepo = new MatchRepository(db)
   const teamRepo = new TeamRepository(db)

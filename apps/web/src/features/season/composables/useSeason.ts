@@ -1,8 +1,7 @@
 import { ref, inject } from 'vue'
 import type { SeasonSummary } from '@minhatabela/domain'
 import { seasonRepoKey } from '@/shared/infra/providers'
-
-const SEASON = 2026
+import { useActiveSeason } from '@/shared/composables/useActiveSeason'
 
 export function useSeason() {
   const repo = inject(seasonRepoKey)!
@@ -12,7 +11,8 @@ export function useSeason() {
   async function load() {
     loading.value = true
     try {
-      summary.value = await repo.getSummary(SEASON)
+      const season = await useActiveSeason().load()
+      summary.value = await repo.getSummary(season!)
     } finally {
       loading.value = false
     }

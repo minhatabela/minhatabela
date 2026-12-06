@@ -5,11 +5,13 @@ import LoginButton from '@/shared/components/LoginButton.vue'
 import SyncBadge from '@/shared/components/SyncBadge.vue'
 import UserDisplay from '@/shared/components/UserDisplay.vue'
 import AnnouncementBar from '@/shared/components/AnnouncementBar.vue'
+import CookieConsentBanner from '@/shared/components/CookieConsentBanner.vue'
 import SidebarAd from '@/shared/components/SidebarAd.vue'
 
 const { user } = useAuth()
 const scrolled = ref(false)
 const showAnnouncement = ref(true)
+const showCookieBanner = ref(localStorage.getItem('cookie-banner-seen') !== 'true')
 
 function onScroll() {
   scrolled.value = window.scrollY > 10
@@ -96,6 +98,13 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
     slot="2319020381"
     side="right"
   />
+
+  <Teleport to="body">
+    <CookieConsentBanner
+      v-if="showCookieBanner"
+      @dismissed="showCookieBanner = false"
+    />
+  </Teleport>
 
   <footer class="flex justify-center py-8 text-slate-300">
     minhatabela {{ new Date().getFullYear() }} |

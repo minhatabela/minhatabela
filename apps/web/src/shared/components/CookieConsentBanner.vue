@@ -1,11 +1,11 @@
 <script lang="ts" setup>
 import LogoCookie from '/logo-cookie.svg'
 
-const emit = defineEmits<{ accepted: [] }>()
+const emit = defineEmits<{ dismissed: [] }>()
 
 function dismiss() {
-  localStorage.setItem('consent', 'true')
-  emit('accepted')
+  localStorage.setItem('cookie-banner-seen', 'true')
+  emit('dismissed')
 }
 </script>
 
@@ -14,19 +14,24 @@ function dismiss() {
     variant="subtle"
     class="fixed bottom-0 right-0 z-50 flex w-full items-center justify-center lg:bottom-4 lg:right-4 lg:max-w-sm"
   >
-    <div class="flex w-full flex-col items-center gap-4">
-      <div class="flex w-full justify-start">
-        <img class="h-10 w-10" :src="LogoCookie" />
+    <div class="flex w-full flex-col gap-4">
+      <div class="flex items-center gap-3">
+        <img
+          class="h-8 w-8"
+          :src="LogoCookie"
+        />
+        <p class="text-lg font-bold">Cookies</p>
       </div>
-      <div>
-        <p class="text-xl font-black">O minhatabela usa cookies</p>
-        <p class="text-sm text-muted">
-          Usamos cookies e tecnologias semelhantes para melhorar sua experiência, analisar o tráfego
-          e exibir anúncios relevantes. Ao continuar navegando, você concorda com o uso de cookies.
-        </p>
-      </div>
+      <p class="text-sm leading-relaxed text-muted">
+        Usamos cookies para melhorar sua experiência, analisar o tráfego e exibir anúncios. Ao
+        continuar navegando, você concorda com o uso de cookies.
+      </p>
       <div class="flex w-full justify-end">
-        <UButton color="neutral" @click="dismiss">Entendi</UButton>
+        <UButton
+          size="sm"
+          @click="dismiss"
+          >Entendi</UButton
+        >
       </div>
     </div>
   </UCard>

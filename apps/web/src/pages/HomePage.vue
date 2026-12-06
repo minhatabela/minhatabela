@@ -3,10 +3,7 @@ import { ref, onMounted, onUnmounted, inject, computed, nextTick } from 'vue'
 import { standingsRepoKey, seasonRepoKey } from '@/shared/infra/providers'
 import type { StandingPosition, SeasonSummary } from '@minhatabela/domain'
 import { HomeAwayEnum, TurnReturnEnum } from '@minhatabela/domain'
-import CookieConsentBanner from '@/shared/components/CookieConsentBanner.vue'
 import AdSlot from '@/shared/components/AdSlot.vue'
-
-const cookieConsent = ref(localStorage.getItem('consent') === 'true')
 const standingsRepo = inject(standingsRepoKey)!
 const seasonRepo = inject(seasonRepoKey)!
 
@@ -533,13 +530,6 @@ const pastMatches = computed(() =>
         </div>
       </div>
     </section>
-
-    <Teleport to="body">
-      <CookieConsentBanner
-        v-if="!cookieConsent"
-        @accepted="cookieConsent = true"
-      />
-    </Teleport>
   </div>
 </template>
 

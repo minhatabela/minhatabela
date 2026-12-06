@@ -356,7 +356,7 @@ const pastMatches = computed(() =>
     <!-- Ad: after simulation demo -->
     <div class="mx-auto max-w-3xl px-8 py-6 lg:px-0">
       <AdSlot
-        slot="2001"
+        slot="9021381298"
         format="horizontal"
       />
     </div>

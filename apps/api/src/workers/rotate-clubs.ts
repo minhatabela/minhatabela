@@ -1,4 +1,4 @@
-import { eq, and, desc, isNotNull } from 'drizzle-orm'
+import { eq, and, isNotNull } from 'drizzle-orm'
 import type { Database } from '../db/client'
 import { clube, partida, seasonPromotion, seasonQualification } from '../db/schema'
 
@@ -12,10 +12,6 @@ export async function rotateClubs(db: Database, previousSeason: number): Promise
     .limit(1)
 
   const relegationSlots = rules[0]?.relegationSlots ?? 4
-
-  const homeTeam = db.select({ id: clube.id, name: clube.nomePopular }).from(clube).as('homeTeam')
-
-  const awayTeam = db.select({ id: clube.id, name: clube.nomePopular }).from(clube).as('awayTeam')
 
   const matches = await db
     .select({

@@ -12,8 +12,6 @@ const props = defineProps<{
 const loaded = ref(false)
 
 onMounted(() => {
-  if (localStorage.getItem('consent') !== 'true') return
-
   try {
     ;(window as any).adsbygoogle = (window as any).adsbygoogle || []
     ;(window as any).adsbygoogle.push({})

@@ -5,6 +5,7 @@ import LoginButton from '@/shared/components/LoginButton.vue'
 import SyncBadge from '@/shared/components/SyncBadge.vue'
 import UserDisplay from '@/shared/components/UserDisplay.vue'
 import AnnouncementBar from '@/shared/components/AnnouncementBar.vue'
+import SidebarAd from '@/shared/components/SidebarAd.vue'
 
 const { user } = useAuth()
 const scrolled = ref(false)
@@ -86,6 +87,15 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
       <slot />
     </div>
   </div>
+
+  <SidebarAd
+    slot="1001"
+    side="left"
+  />
+  <SidebarAd
+    slot="1002"
+    side="right"
+  />
 
   <footer class="flex justify-center py-8 text-slate-300">
     minhatabela {{ new Date().getFullYear() }} |

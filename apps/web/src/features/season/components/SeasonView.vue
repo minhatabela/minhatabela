@@ -3,6 +3,7 @@ import { computed, onMounted } from 'vue'
 import type { SummaryTeam } from '@minhatabela/domain'
 import { PromotionRouteEnum } from '@minhatabela/domain'
 import { useSeason } from '../composables/useSeason'
+import AdSlot from '@/shared/components/AdSlot.vue'
 import ChampionHero from './ChampionHero.vue'
 import HighlightsGrid from './HighlightsGrid.vue'
 import ScheduleStrengthTable from './ScheduleStrengthTable.vue'
@@ -109,6 +110,12 @@ const alertDescription = computed(() => {
       :champion="summary.champion"
       :runner-up="summary.libertadoresGroups.find(team => team.position === 2)"
       :finished="summary.finished"
+    />
+
+    <!-- Ad: after champion -->
+    <AdSlot
+      slot="4001"
+      format="auto"
     />
 
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -218,6 +225,12 @@ const alertDescription = computed(() => {
     </div>
 
     <ScheduleStrengthTable />
+
+    <!-- Ad: between IDT and highlights -->
+    <AdSlot
+      slot="4002"
+      format="auto"
+    />
 
     <HighlightsGrid
       :highlights="summary.highlights"

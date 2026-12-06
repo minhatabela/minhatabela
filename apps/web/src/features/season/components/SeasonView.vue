@@ -114,7 +114,7 @@ const alertDescription = computed(() => {
 
     <!-- Ad: after champion -->
     <AdSlot
-      slot="4001"
+      slot="4859929955"
       format="auto"
     />
 
@@ -228,7 +228,7 @@ const alertDescription = computed(() => {
 
     <!-- Ad: between IDT and highlights -->
     <AdSlot
-      slot="4002"
+      slot="7732350356"
       format="auto"
     />
 

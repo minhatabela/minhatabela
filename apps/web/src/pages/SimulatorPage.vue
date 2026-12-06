@@ -8,7 +8,7 @@ import AdSlot from '@/shared/components/AdSlot.vue'
   <div>
     <div class="mx-auto max-w-3xl px-8 pb-4 lg:px-0">
       <AdSlot
-        slot="3001"
+        slot="2455972949"
         format="horizontal"
       />
     </div>

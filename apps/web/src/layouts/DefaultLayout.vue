@@ -89,11 +89,11 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   </div>
 
   <SidebarAd
-    slot="1001"
+    slot="8829809605"
     side="left"
   />
   <SidebarAd
-    slot="1002"
+    slot="2319020381"
     side="right"
   />
 

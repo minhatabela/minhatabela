@@ -1,12 +1,21 @@
 <script setup lang="ts">
 import StandingsView from '@/features/standings/components/StandingsView.vue'
 import PredictionsView from '@/features/predictions/components/PredictionsView.vue'
+import AdSlot from '@/shared/components/AdSlot.vue'
 </script>
 
 <template>
-  <div class="flex flex-col xl:flex-row gap-16 lg:px-0 px-8 justify-between">
-    <StandingsView />
-    <PredictionsView />
+  <div>
+    <div class="mx-auto max-w-3xl px-8 pb-4 lg:px-0">
+      <AdSlot
+        slot="3001"
+        format="horizontal"
+      />
+    </div>
+    <div class="flex flex-col gap-16 justify-between px-8 xl:flex-row lg:px-0">
+      <StandingsView />
+      <PredictionsView />
+    </div>
   </div>
 </template>
 

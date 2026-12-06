@@ -4,6 +4,7 @@ import { standingsRepoKey, seasonRepoKey } from '@/shared/infra/providers'
 import type { StandingPosition, SeasonSummary } from '@minhatabela/domain'
 import { HomeAwayEnum, TurnReturnEnum } from '@minhatabela/domain'
 import CookieConsentBanner from '@/shared/components/CookieConsentBanner.vue'
+import AdSlot from '@/shared/components/AdSlot.vue'
 
 const cookieConsent = ref(localStorage.getItem('consent') === 'true')
 const standingsRepo = inject(standingsRepoKey)!
@@ -352,6 +353,14 @@ const pastMatches = computed(() =>
       </div>
     </section>
 
+    <!-- Ad: after simulation demo -->
+    <div class="mx-auto max-w-3xl px-8 py-6 lg:px-0">
+      <AdSlot
+        slot="2001"
+        format="horizontal"
+      />
+    </div>
+
     <!-- Stats -->
     <section
       ref="statsRef"
@@ -383,6 +392,14 @@ const pastMatches = computed(() =>
         </div>
       </div>
     </section>
+
+    <!-- Ad: between stats and features -->
+    <div class="mx-auto max-w-3xl px-8 py-6 lg:px-0">
+      <AdSlot
+        slot="2002"
+        format="auto"
+      />
+    </div>
 
     <!-- Features bento -->
     <section class="reveal features-dark px-8 py-20 lg:px-0">

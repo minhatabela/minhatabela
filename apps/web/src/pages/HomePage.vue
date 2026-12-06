@@ -396,7 +396,7 @@ const pastMatches = computed(() =>
     <!-- Ad: between stats and features -->
     <div class="mx-auto max-w-3xl px-8 py-6 lg:px-0">
       <AdSlot
-        slot="2002"
+        slot="7350361924"
         format="auto"
       />
     </div>

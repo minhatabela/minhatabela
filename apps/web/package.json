@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@minhatabela/domain": "*",
-    "@nuxt/ui": "^3.0.0",
+    "@nuxt/ui": "^4.13.1",
     "@supabase/supabase-js": "^2.49.4",
     "@vueuse/core": "^13.9.0",
     "pinia": "^4.1.0",

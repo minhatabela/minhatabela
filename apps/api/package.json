@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@minhatabela/domain": "*",
-    "drizzle-orm": "^0.44.2",
+    "drizzle-orm": "^0.45.4",
     "hono": "^4.7.9",
     "postgres": "^3.4.7",
     "zod": "^4.2.1"
